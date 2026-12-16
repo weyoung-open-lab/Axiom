@@ -16,6 +16,9 @@
 
 <p align="center">0.3.0 · Build 27 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
+**[英文技术报告（PDF，30 页）](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27.pdf)** · [实验数据、LaTeX 源码与复算脚本](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27-Kit.zip)  
+*Local Model Scheduling and Tool Use in a Multimodal Desktop Agent* — Yule Cai · WeYoung Open Lab
+
 Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它追踪代码里的问题、对照 PDF 核查论文数据，或在测试运行时从微信补充要求。任务和文件留在原来的 Mac 项目里，手机用来查看进度、处理审批和接收结果。
 
 > [!IMPORTANT]

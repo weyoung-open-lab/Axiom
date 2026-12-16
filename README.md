@@ -14,6 +14,9 @@
 
 <p align="center">0.3.0 · Build 27 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
+**[Technical report (PDF, 30 pages)](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27.pdf)** · [Data, LaTeX and analysis scripts](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27-Kit.zip)  
+*Local Model Scheduling and Tool Use in a Multimodal Desktop Agent* — Yule Cai · WeYoung Open Lab
+
 Axiom works in a project folder you choose. Ask it to track down a failing test, compare a figure against the text of a paper, or turn a set of weekly reports into a summary with sources. While the Mac runs the task, you can send follow-up instructions, review actions, and receive results in WeChat.
 
 > [!IMPORTANT]

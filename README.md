@@ -4,15 +4,15 @@
 
 <h1 align="center">Axiom Agent</h1>
 
-<p align="center"><strong>在 Mac 上处理项目，在微信里跟进任务。</strong></p>
+<p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.2.27-18/Axiom-Agent-18-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 93 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 152 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">Build 18 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 26 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
 Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它追踪代码里的问题、对照 PDF 核查论文数据，或在测试运行时从微信补充要求。任务和文件留在原来的 Mac 项目里，手机用来查看进度、处理审批和接收结果。
 
@@ -20,6 +20,20 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 > **安装包内置智能体运行环境，模型由你选择。** 无需另装 Node.js、npm 或 Homebrew。首次使用需要登录模型提供商、填写自己的 API 密钥，或连接兼容的自建模型服务。使用云端模型可能产生费用。
 
 [快速开始](#快速开始) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
+
+## 创作工作室
+
+![Axiom 图片生成界面，预览冰川河谷并设置画幅和格式](assets/image.png)
+
+| 视频预览 | 作品画廊 |
+| --- | --- |
+| [![视频预览与播放控制](assets/video.png)](assets/video.png) | [![浏览和收藏本地作品](assets/gallery.png)](assets/gallery.png) |
+
+从侧边栏选择「生成图片」或「生成视频」，在底部输入描述，选择画幅、格式和质量。生成时可以查看进度或停止任务。完成后直接在页面预览，也可以在画廊中收藏和回看。
+
+[浏览 10 张图片和 10 段视频](assets/studio/README.md) · [下载原始作品与生成参数](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Studio-Examples-0.3.0.zip)
+
+样例在 Apple Silicon Mac 上以 Juggernaut XL v9 和 Wan 2.1 1.3B 生成。视频为 8 fps 无声输出，2× 视频采用 Lanczos 放大。长视频生成可能需要数十分钟。安装包包含基础运行环境，首次创作请在「模型中心」安装对应引擎、模型和配套权重。可选的 MLX-LM 和 MFLUX 安装需要 uv。
 
 ## 快速开始
 
@@ -36,10 +50,10 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.2.27-18/Axiom-Agent-18-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.2.27-18/Axiom-Agent-18-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-18-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-26-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。

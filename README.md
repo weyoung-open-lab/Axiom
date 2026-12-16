@@ -16,7 +16,8 @@
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
-**[Technical report (PDF, 30 pages)](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27.pdf)** · [Data, LaTeX and analysis scripts](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27-Kit.zip)  
+**[Technical report · 33 pages](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Technical-Report-2026-12-17.pdf)** · 2026-12-17
+
 *Local Model Scheduling and Tool Use in a Multimodal Desktop Agent* — Yule Cai · WeYoung Open Lab
 
 Axiom works in a project folder you choose. Ask it to track down a failing test, compare a figure against the text of a paper, or turn a set of weekly reports into a summary with sources. While the Mac runs the task, you can send follow-up instructions, review actions, and receive results in WeChat.
@@ -24,7 +25,7 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 > [!IMPORTANT]
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
-[Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
+[Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
 ## Two prompts, two styles
 
@@ -80,6 +81,22 @@ We tested Qwen2.5 3B Instruct Q4_K_M on a 16 GB Apple Silicon Mac with Juggernau
 These are individual cache measurements. They do not predict generation speed or guarantee a hit rate for other prompts.
 
 </details>
+
+## Local model benchmarks
+
+**Try Qwen3.5 4B first on a 16 GB Mac.** Across the same 840 tool questions, 4B passed six fewer items than 9B and reduced median request time by about 42%. The models differed on 52 items. Only 9B passed 29 of them, while only 4B passed the other 23.
+
+| Model | BFCL subset | Correct abstentions | Median | P95 | File tasks |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5 9B | 735/840 (87.50%) | 176/240 | 14.58 s | 31.18 s | 50/50 |
+| Qwen3.5 4B | 729/840 (86.79%) | 171/240 | 8.49 s | 17.55 s | 50/50 |
+| LFM3-VL 2B | 645/840 (76.79%) | 98/240 | 2.92 s | 7.06 s | 50/50 |
+
+**Reading the results.** LFM responded fastest and is worth trying for tightly specified extraction tasks. On the 240 questions where no tool was needed, it hit the output limit 100 times and proposed 42 unwanted calls. Both count as failures. All three models passed the direct read, index lookup and retry tasks. These short tests cannot establish unattended reliability over hours.
+
+**Test conditions.** Each Q4_K_M model ran separately on the same Apple M4 with 16 GiB of memory. The BFCL V4 subset covers Simple Python, Multiple and Irrelevance. Latencies include failed requests and exclude startup. The 8,192-token context and 512-token output cap apply to this evaluation only.
+
+[Report pages 28–30](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Technical-Report-2026-12-17.pdf#page=28) · [Item data and verification](benchmarks/2026-12-17/) · [Set a default model](#default-model)
 
 ## Quick start
 
@@ -175,6 +192,12 @@ After reported completion, Axiom checks the goal every five minutes until the de
 - **Adjust** the task by sending a follow-up while it runs.
 - **Pause** by clicking the active duration or stop button, or send `停止任务` in WeChat.
 - **Resume** from the original chat with `/恢复`. Review prior results first. Resuming starts a fresh time budget of the original length. Use the same channel where you started the task.
+
+**WeChat example · 12 hours of read-only monitoring**
+
+> /持续 720 Check the project test logs. List failing tests once, then report only new failures or recoveries. Do not edit files, rerun tests or send external messages.
+
+**Monitoring** means the current work finished and Axiom is waiting for the next check. **Awaiting verification** means a review could not confirm the outcome. The twelve-hour boundary was tested with a simulated clock. A continuous twelve-hour live run remains unverified.
 
 ## Permissions and data
 

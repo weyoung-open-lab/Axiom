@@ -7,19 +7,19 @@
 <p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg"><strong>Download for Mac · 152 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg"><strong>Download for Mac · 151 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 26 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 27 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
 Axiom works in a project folder you choose. Ask it to track down a failing test, compare a figure against the text of a paper, or turn a set of weekly reports into a summary with sources. While the Mac runs the task, you can send follow-up instructions, review actions, and receive results in WeChat.
 
 > [!IMPORTANT]
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
-[Quick start](#quick-start) · [Studio](#studio) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
+[Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
 ## Two prompts, two styles
 
@@ -40,14 +40,46 @@ Ask for a kitten photo, then follow up with “Cartoon style” in the same chat
 
 The screenshots show the Chinese interface. In the sidebar, open Model Center (模型中心) to install the engine, model, and companion weights for your workflow. Choose Generate Image (生成图片) or Generate Video (生成视频). Enter a prompt at the bottom, then pick an aspect ratio, output size, format, and quality preset. You can track progress, stop a job, preview the result, or save a favorite in the gallery.
 
-[Explore 10 images and 10 videos](assets/studio/README.md) · [Download the originals and generation settings](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
+[Explore 10 images and 10 videos](assets/studio/README.md) · [Download the originals and generation settings](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
 
 We generated these examples on Apple Silicon using Juggernaut XL v9 and Wan 2.1 1.3B. Video exports are silent at 8 fps. The 2× option uses Lanczos upscaling. Longer clips can take tens of minutes to render. The optional MLX-LM and MFLUX installers require `uv`.
+
+## Local models on one Mac
+
+**On a 16 GB Mac, start with a 3B–8B four-bit language model.** Open Model Center to check the memory estimate for each model. For a first render, try a 512 × 512 image or a two-second video at 1× on Quick. Larger frames, longer clips, and longer conversations can increase memory use.
+
+| Your setup | What happens during generation |
+| --- | --- |
+| Axiom-managed local model, up to 16 GB | After prompt optimization, Axiom releases the language model before loading the renderer. It releases the renderer and reloads the active local chat model when the job ends. |
+| More than 16 GB | Axiom keeps the usual model residency behavior. |
+| Cloud service or a server on another computer | Axiom leaves that server running. Its cache policy is independent. |
+
+Model Center shows a **minimum** and a **recommended estimate**. The estimate uses weight size and an allowance for the workload. Actual use depends on context length, companion weights, and other apps. Axiom keeps your thinking settings and context limit unchanged.
+
+<details>
+<summary><strong>How conversation caching works and what we tested</strong></summary>
+
+A KV snapshot lets a compatible language model reuse the part of the conversation it has already processed. Local GGUF chat requires a compatible llama.cpp <code>llama-server</code> at <code>/opt/homebrew/bin/llama-server</code> or <code>/usr/local/bin/llama-server</code>. The image and video engine is separate.
+
+Axiom writes a temporary, per-session snapshot in a user-only directory under <code>/tmp</code> when more than 4 GiB is free. Each snapshot is limited to 1 GiB and may contain sensitive conversation data. Axiom removes it after a restore attempt or normal session shutdown. MLX sessions, changed weights, missing snapshots, and failed restores use the conversation history to recompute the context. A snapshot is not a permanent chat backup.
+
+We tested Qwen2.5 3B Instruct Q4_K_M on a 16 GB Apple Silicon Mac with Juggernaut XL v9 Q4_K_S for images and Wan 2.1 1.3B Q4_K_S for video cancellation.
+
+| Test | Observed result |
+| --- | --- |
+| Ask a follow-up after generating an image | 505 of 526 input tokens reused (96.0%). The model recalled the test phrase. |
+| Return to a conversation after switching chats | 395 of 396 input tokens reused (99.7%). |
+| Cancel while loading the video model | 395 of 396 input tokens reused. |
+| Corrupt the temporary snapshot | 0 cached tokens. The model still recalled the phrase from history. |
+
+These are individual cache measurements. They do not predict generation speed or guarantee a hit rate for other prompts.
+
+</details>
 
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -59,10 +91,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-26/Axiom-Agent-26-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-26-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-27-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.

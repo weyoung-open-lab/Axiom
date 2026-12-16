@@ -23,6 +23,15 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 
 [快速开始](#快速开始) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
+## 在聊天里换一种画风
+
+先请 Axiom 生成小猫照片，再接着说“卡通风”。第二张图保留了洒满阳光的窗台。点击截图可放大查看工具调用，本地路径已遮挡。
+
+| “帮我生成一张小猫照片” | “卡通风” |
+|:---:|:---:|
+| [![“帮我生成一张小猫照片”](assets/chat/kitten-tabby.png)](assets/chat/kitten-tabby.png) | [![“卡通风”](assets/chat/kitten-ginger.png)](assets/chat/kitten-ginger.png) |
+| [![聊天截图 · “帮我生成一张小猫照片”](assets/chat/kitten-chat.png)](assets/chat/kitten-chat.png) | [![聊天截图 · “卡通风”](assets/chat/cartoon-chat.png)](assets/chat/cartoon-chat.png) |
+
 ## 创作工作室
 
 ![Axiom 图片生成界面，预览冰川河谷并设置画幅和格式](assets/image.png)

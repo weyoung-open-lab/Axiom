@@ -21,6 +21,15 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 
 [Quick start](#quick-start) · [Studio](#studio) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
+## Two prompts, two styles
+
+Ask for a kitten photo, then follow up with “Cartoon style” in the same chat. Axiom keeps the sunny windowsill in the second scene. Select either screenshot to inspect the tool calls. Local paths are hidden.
+
+| “Generate a photo of a kitten.” | “Cartoon style.” |
+|:---:|:---:|
+| [![“Generate a photo of a kitten.”](assets/chat/kitten-tabby.png)](assets/chat/kitten-tabby.png) | [![“Cartoon style.”](assets/chat/kitten-ginger.png)](assets/chat/kitten-ginger.png) |
+| [![Chat excerpt · “Generate a photo of a kitten.”](assets/chat/kitten-chat.png)](assets/chat/kitten-chat.png) | [![Chat excerpt · “Cartoon style.”](assets/chat/cartoon-chat.png)](assets/chat/cartoon-chat.png) |
+
 ## Studio
 
 ![Axiom showing a generated aerial view of a glacial river above the prompt, aspect ratio, and file format controls](assets/image.png)

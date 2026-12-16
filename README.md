@@ -7,12 +7,14 @@
 <p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg"><strong>Download for Mac · 151 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg"><strong>Download for Mac · 140 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 27 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 28 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+
+**[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
 **[Technical report (PDF, 30 pages)](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27.pdf)** · [Data, LaTeX and analysis scripts](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27-Kit.zip)  
 *Local Model Scheduling and Tool Use in a Multimodal Desktop Agent* — Yule Cai · WeYoung Open Lab
@@ -82,7 +84,7 @@ These are individual cache measurements. They do not predict generation speed or
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -94,10 +96,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-27-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-28-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.
@@ -160,11 +162,15 @@ Long requests and requests containing common credential fields require confirmat
 > [!TIP]
 > With WeChat enabled, closing the window normally hides Axiom. Click its Dock icon to return. Keep the Mac awake and Axiom running. Quitting with ⌘Q interrupts delivery. Offline messages do not run automatically when you reconnect.
 
+## Default model
+
+Click ☆ beside a model in the chat picker to use it for new chats. Click ★ to clear the preference. Existing conversations keep their model.
+
 ## Persistent mode
 
 Click **Standard** beside the prompt to cycle through 30 minutes or 1, 3, 6, 12, or 24 hours. In WeChat, use `/持续` with a duration in minutes (`30`, `60`, `180`, `360`, `720`, or `1440`).
 
-The duration is an upper limit. Axiom stops when the model reports completion, asks for help, fails repeatedly, repeats an answer, or reaches the turn limit. Give it a concrete finish condition such as “Run the relevant tests and include the passing output.”
+After reported completion, Axiom checks the goal every five minutes until the deadline. A missing status triggers a review. Inconclusive reviews show **Awaiting verification**. Keep Axiom open and the Mac awake. Requests for help, repeated failures or a manual stop can end the run early. Checks consume model requests.
 
 - **Adjust** the task by sending a follow-up while it runs.
 - **Pause** by clicking the active duration or stop button, or send `停止任务` in WeChat.

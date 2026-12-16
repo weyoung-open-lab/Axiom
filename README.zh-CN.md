@@ -9,12 +9,14 @@
 <p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 151 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 140 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 27 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 28 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+
+**[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
 **[英文技术报告（PDF，30 页）](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27.pdf)** · [实验数据、LaTeX 源码与复算脚本](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Systems-27-Kit.zip)  
 *Local Model Scheduling and Tool Use in a Multimodal Desktop Agent* — Yule Cai · WeYoung Open Lab
@@ -96,10 +98,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Agent-27-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-27-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-28-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。
@@ -160,11 +162,15 @@ shasum -a 256 -c Axiom-Agent-27-macOS-arm64.dmg.sha256
 > [!TIP]
 > 微信启用后，关闭窗口默认会隐藏 Axiom。点击 Dock 图标可返回。按 ⌘Q 完全退出，或让 Mac 进入休眠，都会影响消息接收。离线期间的消息不会自动补执行。
 
+## 默认模型
+
+点击聊天框模型菜单中的 ☆，将该模型设为新会话默认值。再次点击 ★ 可取消。已有会话保留原模型。
+
 ## 持续模式
 
 点击输入框旁的「标准」，依次切换 **30 分钟、1、3、6、12、24 小时**。微信端的 `/持续` 按分钟填写，对应 `30`、`60`、`180`、`360`、`720`、`1440`。
 
-时间是上限。模型报告完成、需要协助、连续失败、重复回答或达到轮数上限时，自动续跑会停止。建议在任务中写清验收条件，例如“相关测试全部通过，并附上测试输出”。
+模型报告完成后，Axiom 每 5 分钟复查一次，直到设定时间结束。缺少状态标记时先核验，仍无法确认则显示「待核验」。请保持 Axiom 运行、Mac 唤醒。需要协助、连续失败或用户停止时，任务可提前结束。复查会产生额外模型请求。
 
 - **补充要求**　运行中直接发送新消息。
 - **暂停**　点击运行中的时长或停止按钮，微信可发「停止任务」。

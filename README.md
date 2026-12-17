@@ -7,12 +7,12 @@
 <p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg"><strong>Download for Mac · 140 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>Download for Mac · 140 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 28 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
@@ -25,7 +25,7 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 > [!IMPORTANT]
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
-[Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
+[Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
 ## Two prompts, two styles
 
@@ -101,7 +101,7 @@ These are individual cache measurements. They do not predict generation speed or
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -113,10 +113,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-28-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.
@@ -183,14 +183,30 @@ Long requests and requests containing common credential fields require confirmat
 
 Click ☆ beside a model in the chat picker to use it for new chats. Click ★ to clear the preference. Existing conversations keep their model.
 
+## Project memory
+
+**Off by default.** Open a project, go to **Settings → Project memory**, check the displayed project path and click **Enable**. Enter a convention you want to carry into future chats and click **Save**. For example:
+
+> Use English labels in paper figures. Keep sources in figures/src and check units before export.
+
+Only notes you save manually become project memory. Axiom stores them locally and includes them in future requests to the selected model, including remote providers, while enabled. Keep credentials and sensitive information out of notes. Disabling stops future inclusion and keeps the local copy. You can export saved notes as text or clear them. Clearing cannot recall messages already sent.
+
+## File access
+
+Try “Find files with config in the name, read four small configuration files in parallel and summarize the differences.” Session permissions still apply.
+
+- `project_files` searches filenames and refreshes the index by directory. Searches skip hidden entries, dependency folders and selected build directories and return up to 80 matches.
+- Each batch reads up to four independent UTF-8 files of at most 8 KiB each. Use `read` with an offset and limit for larger files. Cached reads check file metadata for changes.
+- In PDF-enabled sessions, request `paper.pdf#text=2-4` to read a page range. After initial text extraction, the reader can seek directly to the cached byte range.
+
 ## Persistent mode
 
-Click **Standard** beside the prompt to cycle through 30 minutes or 1, 3, 6, 12, or 24 hours. In WeChat, use `/持续` with a duration in minutes (`30`, `60`, `180`, `360`, `720`, or `1440`).
+Click **Standard** beside the prompt and drag the slider from **30 minutes to 24 hours**. Release to apply or scroll for one-minute adjustments. WeChat accepts fixed durations in minutes (`30`, `60`, `180`, `360`, `720`, `1440`). Try `/持续 60 Investigate failing tests and verify the fix`.
 
-After reported completion, Axiom checks the goal every five minutes until the deadline. A missing status triggers a review. Inconclusive reviews show **Awaiting verification**. Keep Axiom open and the Mac awake. Requests for help, repeated failures or a manual stop can end the run early. Checks consume model requests.
+After the first delivery, Axiom looks for a measurable improvement within the original scope. When progress stalls it can switch to five-minute checks. Checkpoints track up to eight recently edited files. Keep Axiom open and the Mac awake. Checks consume model requests. Requests for help, repeated failures and manual stops can end a run early.
 
 - **Adjust** the task by sending a follow-up while it runs.
-- **Pause** by clicking the active duration or stop button, or send `停止任务` in WeChat.
+- **Pause** by clicking the stop button, or send `停止任务` in WeChat.
 - **Resume** from the original chat with `/恢复`. Review prior results first. Resuming starts a fresh time budget of the original length. Use the same channel where you started the task.
 
 **WeChat example · 12 hours of read-only monitoring**

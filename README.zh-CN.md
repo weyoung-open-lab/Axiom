@@ -9,12 +9,12 @@
 <p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 140 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 140 MB</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 28 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
@@ -27,7 +27,7 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 > [!IMPORTANT]
 > **安装包内置智能体运行环境，模型由你选择。** 无需另装 Node.js、npm 或 Homebrew。首次使用需要登录模型提供商、填写自己的 API 密钥，或连接兼容的自建模型服务。使用云端模型可能产生费用。
 
-[本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
+[项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
 ## 在聊天里换一种画风
 
@@ -115,10 +115,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-28/Axiom-Agent-28-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-28-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。
@@ -183,14 +183,30 @@ shasum -a 256 -c Axiom-Agent-28-macOS-arm64.dmg.sha256
 
 点击聊天框模型菜单中的 ☆，将该模型设为新会话默认值。再次点击 ★ 可取消。已有会话保留原模型。
 
+## 项目记忆
+
+**默认关闭。** 打开项目，进入「设置 → 项目记忆」，核对页面上的项目路径，再点击「开启」。写下希望跨会话保留的约定，点击「保存」。例如：
+
+> 论文图表使用英文标注，源文件放在 figures/src，导出前先检查单位。
+
+只有手动保存的笔记会作为项目记忆加入后续请求。笔记保存在本机，启用时会发给当前模型，包括远程模型。请勿保存密码、密钥或敏感资料。关闭后停止附加笔记，本地副本仍保留。可导出为文本或清空已保存内容。清空不能撤回已经发出的消息。
+
+## 文件读取
+
+可以试试「查找名字包含 config 的文件，挑出四个小型配置文件，并行读取后列出差异」。工具仍遵循当前会话的授权设置。
+
+- `project_files` 按文件名搜索，按目录更新索引。搜索跳过隐藏项、依赖目录和部分构建目录，最多返回 80 项。
+- 每批最多读取 4 个独立的 UTF-8 文件，每个不超过 8 KiB。大文件可用 `read` 分段读取。缓存会检查文件元数据，修改后重新读取。
+- 在支持 PDF 的会话中，可用 `paper.pdf#text=2-4` 指定页码。首次提取文本后，后续按页读取可直接定位缓存中的对应区间。
+
 ## 持续模式
 
-点击输入框旁的「标准」，依次切换 **30 分钟、1、3、6、12、24 小时**。微信端的 `/持续` 按分钟填写，对应 `30`、`60`、`180`、`360`、`720`、`1440`。
+点击输入框旁的「标准」，拖动滑块设置 **30 分钟至 24 小时**，松手应用。滚轮可按分钟微调。微信端仍使用固定分钟数，例如 `/持续 60 排查失败测试并验证修复`，支持 `30`、`60`、`180`、`360`、`720`、`1440`。
 
-模型报告完成后，Axiom 每 5 分钟复查一次，直到设定时间结束。缺少状态标记时先核验，仍无法确认则显示「待核验」。请保持 Axiom 运行、Mac 唤醒。需要协助、连续失败或用户停止时，任务可提前结束。复查会产生额外模型请求。
+首次报告完成后，Axiom 会在原任务范围内寻找下一项可验证的改进。没有有效进展时可转入每 5 分钟复查一次的巡检状态。断点会记录最近成功编辑的文件，最多 8 个。请保持 Axiom 运行、Mac 唤醒。复查会产生额外模型请求，遇到权限阻塞、连续失败或手动停止时可提前结束。
 
 - **补充要求**　运行中直接发送新消息。
-- **暂停**　点击运行中的时长或停止按钮，微信可发「停止任务」。
+- **暂停**　点击停止按钮，微信可发「停止任务」。
 - **恢复**　回到原会话输入 `/恢复`，先核对已有成果。恢复后会重新分配原先设定的时长。桌面和微信各自恢复由该入口发起的任务。
 
 **微信示例 · 12 小时只读巡检**

@@ -27,6 +27,16 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 
 [Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
+## Built with Axiom · Steel Vanguard
+
+**[Play in your browser](https://weyoung-open-lab.github.io/Axiom/fps/)** · [Watch the automated demo](https://weyoung-open-lab.github.io/Axiom/fps/?demo=1)
+
+We asked Axiom to build a detailed first-person shooter. In persistent mode, Axiom used Qwen4 35B on a ThinkBook to write the game, run it in headless Chromium and check the rendered scene across iterations. The result runs in your browser with Three.js. You don't need Axiom or a model to play.
+
+[![Steel Vanguard gameplay with a rooftop arena at dusk, a minimap and the first wave of enemies](assets/steel-vanguard.png)](https://weyoung-open-lab.github.io/Axiom/fps/)
+
+On a desktop browser with WebGL, click **DEPLOY**. Move with **WASD**, aim with the mouse, left-click to fire and press **R** to reload. Press **Esc** to release the mouse.
+
 ## Two prompts, two styles
 
 Ask for a kitten photo, then follow up with “Cartoon style” in the same chat. Axiom keeps the sunny windowsill in the second scene. Select either screenshot to inspect the tool calls. Local paths are hidden.

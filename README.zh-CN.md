@@ -29,6 +29,16 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 
 [项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
+## Axiom 实战案例 · Steel Vanguard
+
+**[直接试玩](https://weyoung-open-lab.github.io/Axiom/fps/)** · [观看自动演示](https://weyoung-open-lab.github.io/Axiom/fps/?demo=1)
+
+我们给 Axiom 的任务是做一款细节丰富的第一人称射击游戏。开启持续模式后，Axiom 调用 ThinkBook 上的 Qwen4 35B 编写代码，在无头 Chromium 中运行游戏，并通过截图逐轮检查渲染效果。成品用 Three.js 在浏览器里运行，玩家无需安装 Axiom 或下载模型。
+
+[![Steel Vanguard 实机画面，黄昏的城市屋顶、雷达与第一波敌人](assets/steel-vanguard.png)](https://weyoung-open-lab.github.io/Axiom/fps/)
+
+用支持 WebGL 的桌面浏览器打开，点击 **DEPLOY** 开始。**WASD** 移动，鼠标瞄准，左键射击，**R** 换弹，**Esc** 释放鼠标。
+
 ## 在聊天里换一种画风
 
 先请 Axiom 生成小猫照片，再接着说“卡通风”。第二张图保留了洒满阳光的窗台。点击截图可放大查看工具调用，本地路径已遮挡。

@@ -6,15 +6,15 @@
 
 <h1 align="center">Axiom Agent</h1>
 
-<p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
+<p align="center"><strong>在 Mac 上处理项目、创作图片、视频与 Blender 3D 场景，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 140 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 30 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
@@ -27,7 +27,7 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 > [!IMPORTANT]
 > **安装包内置智能体运行环境，模型由你选择。** 无需另装 Node.js、npm 或 Homebrew。首次使用需要登录模型提供商、填写自己的 API 密钥，或连接兼容的自建模型服务。使用云端模型可能产生费用。
 
-[项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
+[Blender 3D](#blender-3d-mcp) · [项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
 ## Axiom 实战案例 · Steel Vanguard
 
@@ -61,6 +61,16 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 [浏览 10 张图片和 10 段视频](assets/studio/README.zh-CN.md) · [下载原始作品与生成参数](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
 
 样例在 Apple Silicon Mac 上以 Juggernaut XL v9 和 Wan 2.1 1.3B 生成。视频为 8 fps 无声输出，2× 视频采用 Lanczos 放大。长视频生成可能需要数十分钟。安装包包含基础运行环境，首次创作请在「模型中心」安装对应引擎、模型和配套权重。可选的 MLX-LM 和 MFLUX 安装需要 uv。
+
+## Blender 3D (MCP)
+
+Axiom Build 30 将本地 Blender MCP（`blender_3d`）原生接入智能体工具系统，支持本地模型与云端模型直接调用，无需依赖第三方 Agent。
+
+- **按需安装，不增加默认包体**：在侧边栏打开 **Blender 3D** 面板即可自动检测本机 Blender 与 `uv`，支持一键安装、更新、卸载、连接测试、暂停/恢复与断开。
+- **自主 3D 创作闭环**：在正常聊天框中直接提出 Blender 或 3D 建模/渲染需求，即可自动完成规划、`bpy` 建模、检查点保存、Workbench 预览、Cycles 渲染、视觉自检与修复（使用视觉模型时），以及 `.blend`、`.glb`、`.fbx`、`.obj`、`.stl` 导出。
+- **本地安全与权限隔离**：仅限本地子进程通信、裁剪上游外部联网/付费工具并关闭遥测，启用 Python AST 策略检查与 macOS `sandbox-exec`；`edit` 与 `restore` 即使在完全访问模式下也强制本地确认。
+
+详见 [Blender MCP 架构与许可说明](docs/BLENDER_MCP.md)。
 
 ## 单台 Mac 运行本地模型
 
@@ -125,10 +135,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-30-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。
@@ -278,4 +288,4 @@ shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
 ## 上游与许可
 
 
-此仓库用于分发应用和使用说明。Axiom 基于 [Pi GPUI](https://github.com/bytesbay/pi-gpui) 修改，内置的 Axiom Agent 基于 [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0 定制。微信接入复用了腾讯 @tencent-weixin/openclaw-weixin 2.4.10 的部分模块。应用内含 Node.js 24.18.0。原作者版权及第三方许可见应用包 Contents/Resources、runtime 和 plugins 目录。
+此仓库用于分发应用和使用说明。Axiom 基于 [Pi GPUI](https://github.com/bytesbay/pi-gpui) 修改，内置的 Axiom Agent 基于 [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0 定制。微信接入复用了腾讯 @tencent-weixin/openclaw-weixin 2.4.10 的部分模块。可选的本地 3D 创作能力以独立子进程方式按需调用 `mcp-for-blender`（`GPL-3.0-or-later`，不内嵌于安装包，由 `uv` 按需安装）与本机 Blender（`GPL-3.0-or-later`）。应用内含 Node.js 24.18.0。原作者版权及第三方许可见应用包 Contents/Resources、runtime、studio 和 plugins 目录。

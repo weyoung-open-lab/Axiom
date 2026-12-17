@@ -4,15 +4,15 @@
 
 <h1 align="center">Axiom Agent</h1>
 
-<p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
+<p align="center"><strong>Work on a project, generate images, video, and Blender 3D scenes on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>Download for Mac · 140 MB</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg"><strong>Download for Mac · Apple Silicon</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 30 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
@@ -25,7 +25,7 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 > [!IMPORTANT]
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
-[Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
+[Blender 3D](#blender-3d-mcp) · [Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
 ## Built with Axiom · Steel Vanguard
 
@@ -59,6 +59,16 @@ The screenshots show the Chinese interface. In the sidebar, open Model Center (�
 [Explore 10 images and 10 videos](assets/studio/README.md) · [Download the originals and generation settings](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
 
 We generated these examples on Apple Silicon using Juggernaut XL v9 and Wan 2.1 1.3B. Video exports are silent at 8 fps. The 2× option uses Lanczos upscaling. Longer clips can take tens of minutes to render. The optional MLX-LM and MFLUX installers require `uv`.
+
+## Blender 3D (MCP)
+
+Axiom Build 30 integrates local Blender MCP (`blender_3d`) directly into the native agent tool system for both local and cloud models, with no third-party agent required.
+
+- **On-demand setup without installer bloat**: Open the **Blender 3D** panel in Axiom to detect local Blender and `uv`, install/update/uninstall the `mcp-for-blender` runtime on demand, test connectivity, and pause/resume/disconnect.
+- **Autonomous 3D workflow**: Mention Blender or 3D modeling/rendering in a normal chat to plan, build with `bpy`, save checkpoints, preview in Workbench, render in Cycles, inspect rendered pixels (when using a vision-capable model), roll back or repair issues, and export `.blend`, `.glb`, `.fbx`, `.obj`, or `.stl`.
+- **Local-only safety**: Runs strictly locally with no unauthenticated network socket, strips upstream external/paid tools and telemetry, applies Python AST checks plus macOS `sandbox-exec`, and requires local desktop confirmation for `edit` and `restore` actions even in Full access mode.
+
+See [Blender MCP architecture and license notes](docs/BLENDER_MCP.md).
 
 ## Local models on one Mac
 
@@ -111,7 +121,7 @@ These are individual cache measurements. They do not predict generation speed or
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -123,10 +133,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-30-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.
@@ -277,4 +287,4 @@ Send `查看进度` and check the Mac for a pending approval. If there is no rep
 
 ## Credits and licenses
 
-We Young Open Lab distributes the app and its documentation here. Axiom builds on [Pi GPUI](https://github.com/bytesbay/pi-gpui). Axiom Agent adapts [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0. The WeChat integration uses components from Tencent’s `@tencent-weixin/openclaw-weixin` 2.4.10. The app includes Node.js 24.18.0. See `Contents/Resources` and its `runtime` and `plugins` directories inside the app bundle for copyright notices and third-party licenses.
+We Young Open Lab distributes the app and its documentation here. Axiom builds on [Pi GPUI](https://github.com/bytesbay/pi-gpui). Axiom Agent adapts [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0. The WeChat integration uses components from Tencent’s `@tencent-weixin/openclaw-weixin` 2.4.10. Optional local 3D creation invokes `mcp-for-blender` (`GPL-3.0-or-later`, installed on demand via `uv`, not bundled in the installer) and a local Blender (`GPL-3.0-or-later`) installation as separate subprocesses. The app includes Node.js 24.18.0. See `Contents/Resources` and its `runtime`, `studio`, and `plugins` directories inside the app bundle for copyright notices and third-party licenses.

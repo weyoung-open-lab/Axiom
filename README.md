@@ -14,27 +14,7 @@
 
 <p align="center">0.3.0 · Build 30 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
-## Built with Axiom · Hall of Supreme Harmony in 3D point clouds
-
-In this Axiom session, a user attached an architectural reference and asked Qwen4 35B A3B to model it in Blender. The exported `.blend` scene contains **524 objects**. Click the final render to open it at 1400 × 1050.
-
-[![Final street view with stacked balconies, vertical timber fins and a cantilevered glass volume](assets/blender/final.png)](assets/blender/final.png)
-
-| 01 · Slabs and columns | 02 · Facade and windows | 03 · Materials and lighting |
-|:---:|:---:|:---:|
-| ![Structural preview](assets/blender/structure.png) | ![Facade preview](assets/blender/facade.png) | ![Material study](assets/blender/materials.png) |
-
-These images come from **two Workbench previews and ten Cycles renders** of the same scene in Blender 5.3.1. The first two previews show the open frame filling in with windows. Compare the material study with the final image to see how the sky, entrance lighting and plaza paving changed.
-
-**Try it yourself.** Open **Blender 3D** in the sidebar, install MCP on demand and test the connection. Attach a reference image to a chat and try this prompt.
-
-> Model the modern building in the reference. Check floor heights and overhangs in a solid preview before adding glass, timber cladding and entrance lights. Render a street corner view, check the exposure and paving scale, make corrections, then render again and export an editable .blend file.
-
-Axiom calls Blender locally through `blender_3d`. Both local and cloud models can use the tool if they support tool calls. Visual checks require image input. If you select a cloud model, the provider may receive references and rendered previews.
-
-The panel detects Blender and uv and lets you update or remove MCP, pause, resume and disconnect. Each successful edit saves a checkpoint. Export to `.blend`, GLB, FBX, OBJ or STL. Script edits and checkpoint restores require desktop confirmation even with Full access. [Setup, permissions and licensing](docs/BLENDER_MCP.md)
-
-## Built with Axiom · Hall of Supreme Harmony
+## Built with Axiom · An interactive point cloud of the Hall of Supreme Harmony
 
 **[Explore the hall in 3D](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [Download the offline HTML](https://raw.githubusercontent.com/weyoung-open-lab/Axiom/main/assets/taihe/index.html) · [View source](assets/taihe/index.html)
 

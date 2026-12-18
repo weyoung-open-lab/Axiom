@@ -18,26 +18,6 @@
 
 ## Axiom 实战案例 · 故宫太和殿三维点云
 
-在这次 Axiom 对话中，用户上传了一张建筑参考图，请 Qwen4 35B A3B 用 Blender 建模。最终导出的 `.blend` 场景包含 **524 个对象**。点击图片可查看 1400 × 1050 原图。
-
-[![建筑最终渲染，左侧为多层阳台，中央是木色竖向格栅，右侧为悬挑玻璃体块](assets/blender/final.png)](assets/blender/final.png)
-
-| 01 · 楼板与立柱 | 02 · 立面与窗框 | 03 · 材质与灯光 |
-|:---:|:---:|:---:|
-| ![结构预览](assets/blender/structure.png) | ![立面预览](assets/blender/facade.png) | ![材质试渲染](assets/blender/materials.png) |
-
-这组图来自同一场景的 **2 次 Workbench 预览和 10 次 Cycles 渲染**。前两张灰模展示了立面从开放框架到封闭窗墙的变化。对比第三张和最终图，可以看到天空、入口照明和广场铺装的调整。整个过程使用 Blender 5.3.1。
-
-**自己试试**　打开侧边栏的 **Blender 3D**，按需安装 MCP 并运行连接测试。把参考图附在对话里，试试这条提示词。
-
-> 按参考图搭建一栋现代建筑。先用灰模检查楼层比例和悬挑结构，再添加玻璃、木饰面和入口灯光。渲染一张街角视图，检查曝光和铺装比例，调整后再渲染，最后导出可编辑的 .blend 文件。
-
-Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或云端模型都能参与建模，视觉检查需要能接收图片的模型。使用云端模型时，参考图和渲染预览可能发送给该服务商。
-
-面板支持检测 Blender 和 uv、更新与卸载 MCP、暂停、恢复和断开连接。每次成功编辑都会保存检查点。可导出 `.blend`、GLB、FBX、OBJ 和 STL。即使开启完全访问，脚本编辑和检查点回退也需要在本机确认。[查看安装、权限与许可说明](docs/BLENDER_MCP.md)
-
-## Axiom 实战案例 · 北京故宫太和殿
-
 **[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://raw.githubusercontent.com/weyoung-open-lab/Axiom/main/assets/taihe/index.html) · [查看源码](assets/taihe/index.html)
 
 [![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)

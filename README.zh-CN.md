@@ -16,6 +16,16 @@
 
 <p align="center">0.3.0 · Build 39 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
+## Axiom 实战案例 · 故宫太和殿三维点云
+
+**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/taihe.html) · [查看源码](assets/taihe/index.html)
+
+[![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
+
+我们让 Axiom 用一份离线 HTML 表现太和殿的建筑结构。它用 209,816 个点表示 15 组构件，分为 5 类材质。拖动旋转，滚轮缩放，试试隐藏琉璃瓦、拉开构件，再切换横剖和纵剖，观察屋面下的柱列。点击「一键复位」恢复全景。
+
+这是程序化示意重建，部分装饰与尺寸经过简化。使用支持 WebGL 的桌面浏览器即可体验，无需安装 Axiom。
+
 **欢迎大家测试 Build 39，分享你的使用体验。** 把已有的 GGUF 语言模型或完整的 MLX 模型目录放进模型中心的下载目录，再打开聊天框下方的模型列表。Axiom 会重新扫描，无需重复下载。识别到模型后，还需要相应的推理后端才能运行。
 
 试试切换模型，或打开下方的太和殿案例。如果模型没有出现、切换失败或预览异常，请到 [GitHub Issues](https://github.com/weyoung-open-lab/Axiom/issues/new) 反馈。请附上芯片、内存、macOS 版本、模型格式和复现步骤，并遮挡密钥和私人路径。
@@ -55,16 +65,6 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或云端模型都能参与建模，视觉检查需要能接收图片的模型。使用云端模型时，参考图和渲染预览可能发送给该服务商。
 
 面板支持检测 Blender 和 uv、更新与卸载 MCP、暂停、恢复和断开连接。每次成功编辑都会保存检查点。可导出 `.blend`、GLB、FBX、OBJ 和 STL。即使开启完全访问，脚本编辑和检查点回退也需要在本机确认。[查看安装、权限与许可说明](docs/BLENDER_MCP.md)
-
-## Axiom 实战案例 · 北京故宫太和殿
-
-**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/taihe.html) · [查看源码](assets/taihe/index.html)
-
-[![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
-
-我们让 Axiom 用一份离线 HTML 表现太和殿的建筑结构。它用 209,816 个点表示 15 组构件，分为 5 类材质。拖动旋转，滚轮缩放，试试隐藏琉璃瓦、拉开构件，再切换横剖和纵剖，观察屋面下的柱列。点击「一键复位」恢复全景。
-
-这是程序化示意重建，部分装饰与尺寸经过简化。使用支持 WebGL 的桌面浏览器即可体验，无需安装 Axiom。
 
 **Build 39** 支持单击项目中的 HTML 在右侧预览。Agent 可以直接检查同一页面。桌面端的询问和完全访问模式均允许浏览器工具读取页面、点击和填表，无需逐次确认。截图可能发送给所选模型服务，请避免打开敏感页面。
 

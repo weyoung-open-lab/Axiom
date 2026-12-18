@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>太和殿 · 可旋转三维点云（示意重建）</title>
+<style>
+  :root{
+    --bg:#0e1217; --panel:#161c25; --panel2:#1b2330; --line:#2a3444;
+    --tx:#dde5ef; --tx2:#9fb0c3; --gold:#e0b23c; --gold2:#c9971f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--tx);
+    font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px; overscroll-behavior:none;}
+  #app{display:flex;height:100%;width:100%}
+  /* ---------- 侧栏 ---------- */
+  #sidebar{width:342px;min-width:342px;height:100%;overflow-y:auto;background:var(--panel);
+    border-right:1px solid var(--line);padding:14px 14px 24px;}
+  #sidebar h1{font-size:19px;margin:2px 0 2px;color:var(--gold);letter-spacing:1px}
+  #sidebar .sub{margin:0 0 12px;color:var(--tx2);font-size:12px}
+  .panel{background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:12px}
+  .panel h2{font-size:13px;margin:0 0 8px;color:var(--gold);display:flex;align-items:center;
+    justify-content:space-between;gap:8px}
+  .hints{list-style:none;margin:0;padding:0;color:var(--tx2);font-size:12.5px;line-height:1.9}
+  .hints b{color:var(--tx);font-weight:600}
+  label.row{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px;color:var(--tx)}
+  label.row input[type=range]{flex:1;accent-color:var(--gold)}
+  label.chk{display:flex;align-items:center;gap:7px;margin:9px 0 3px;font-size:13px;cursor:pointer}
+  label.chk input{accent-color:var(--gold)}
+  .val{min-width:56px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums;font-size:12.5px}
+  .sub2{margin:2px 0 8px 22px}
+  button{background:#243044;color:var(--tx);border:1px solid var(--line);border-radius:7px;
+    padding:4px 10px;font-size:12px;cursor:pointer}
+  button:hover{border-color:var(--gold2);color:var(--gold)}
+  button.big{width:100%;padding:9px;font-size:14px;background:#2c3a52;border-color:var(--gold2);color:var(--gold)}
+  /* 图例 */
+  .lrow{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:7px;cursor:pointer;
+    user-select:none;font-size:13px}
+  .lrow:hover{background:#232d3d}
+  .lrow.off{opacity:.38}
+  .lrow.off .lname{text-decoration:line-through}
+  .chip{width:15px;height:15px;border-radius:4px;flex:none;box-shadow:0 0 0 1px #0006 inset}
+  .lname{flex:1}
+  .lcount{color:var(--tx2);font-size:11.5px;font-variant-numeric:tabular-nums}
+  /* 信息卡 */
+  #info{font-size:13px;line-height:1.75}
+  #info .ph{color:var(--tx2)}
+  #info h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+  #info .tag{display:inline-block;background:#2c3a52;border-radius:5px;padding:1px 7px;
+    font-size:11px;color:var(--tx2);margin-left:6px}
+  /* 说明文字 */
+  .doc{font-size:12.5px;line-height:1.8;color:var(--tx2)}
+  .doc b,.doc strong{color:var(--tx)}
+  .doc ul{margin:6px 0;padding-left:18px}
+  .doc li{margin:3px 0}
+  .doc .k{color:var(--gold)}
+  /* ---------- 画布区 ---------- */
+  #stage{position:relative;flex:1;min-width:0;height:100%}
+  #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+  #vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(0,0,0,.38) 100%)}
+  #hintChip{position:absolute;left:12px;bottom:12px;pointer-events:none;color:#c8d4e2;
+    background:rgba(10,14,20,.62);border:1px solid #ffffff18;border-radius:8px;
+    padding:6px 10px;font-size:12px;line-height:1.7;backdrop-filter:blur(2px)}
+  #focusChip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:none;
+    background:rgba(20,26,36,.85);border:1px solid var(--gold2);color:var(--gold);
+    border-radius:999px;padding:6px 16px;font-size:13px;pointer-events:none;white-space:nowrap}
+  #panelToggle{display:none;position:absolute;top:12px;left:12px;z-index:20;padding:8px 13px;
+    font-size:14px;background:rgba(22,28,37,.9)}
+  #errBox{display:none;position:absolute;inset:0;place-items:center;color:#f0b9b0;font-size:15px;
+    text-align:center;padding:30px;line-height:2}
+  /* ---------- 窄屏 ---------- */
+  @media (max-width: 900px){
+    #sidebar{position:fixed;left:0;top:0;bottom:0;z-index:15;transform:translateX(-102%);
+      transition:transform .22s ease;box-shadow:6px 0 24px #0009;width:min(342px,86vw);min-width:0}
+    #sidebar.open{transform:translateX(0)}
+    #panelToggle{display:block}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>太和殿 · 三维点云</h1>
+    <p class="sub">依据公开资料示意重建 · 单文件离线可用</p>
+
+    <div class="panel">
+      <h2>视角与交互</h2>
+      <ul class="hints">
+        <li><b>拖动</b> — 旋转视角</li>
+        <li><b>滚轮 / 双指捏合</b> — 缩放</li>
+        <li><b>右键 / Shift+拖动 / 双指拖动</b> — 平移</li>
+        <li><b>单击构件</b>（屋顶、斗拱、柱列、台基等）— 聚焦并查看介绍</li>
+        <li><b>单击空白处</b> — 取消聚焦</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h2>拆解与剖切</h2>
+      <label class="row">整体拆解
+        <input type="range" id="explode" min="0" max="1" step="0.01" value="0">
+        <span class="val" id="explodeV">0%</span>
+      </label>
+      <label class="chk"><input type="checkbox" id="clipYon"> 横剖（水平切面，去除上部）</label>
+      <label class="row sub2">切面高度
+        <input type="range" id="clipY" min="1" max="36" step="0.1" value="20" disabled>
+        <span class="val" id="clipYV">20.0 m</span>
+      </label>
+      <label class="chk"><input type="checkbox" id="clipZon"> 纵剖（南北向垂直切面，去除前侧）</label>
+      <label class="row sub2">切面位置
+        <input type="range" id="clipZ" min="-21" max="21" step="0.1" value="0" disabled>
+        <span class="val" id="clipZV">0.0 m</span>
+      </label>
+      <p class="doc" style="margin:0 0 4px 22px;font-size:11.5px">0=居中剖切；负值切面北移、正值南移；始终去除切面南侧部分。</p>
+    </div>
+
+    <div class="panel">
+      <h2>图例 · 材质筛选
+        <span style="display:flex;gap:6px">
+          <button id="clearFilter">清除筛选</button>
+        </span>
+      </h2>
+      <div id="legend"></div>
+    </div>
+
+    <div class="panel">
+      <h2>位置示意 · 中轴线</h2>
+      <svg viewBox="0 0 224 330" width="100%" style="max-height:330px" role="img" aria-label="太和殿位置示意图">
+        <line x1="112" y1="16" x2="112" y2="314" stroke="#5a6b82" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <text x="112" y="12" fill="#8fa2b8" font-size="10.5" text-anchor="middle">中轴线</text>
+        <text x="26" y="24" fill="#8fa2b8" font-size="11">↑北</text>
+        <rect x="50" y="26" width="124" height="182" rx="6" fill="none" stroke="#41506a" stroke-dasharray="4 4"/>
+        <text x="180" y="120" fill="#77879c" font-size="10" transform="rotate(90 180 120)">三大殿台基（示意）</text>
+        <!-- 保和殿 -->
+        <rect x="72" y="34" width="80" height="28" rx="2" fill="#2c3a52" stroke="#5a6b82"/>
+        <text x="112" y="52" fill="#cfd9e5" font-size="11.5" text-anchor="middle">保和殿</text>
+        <!-- 中和殿 -->
+        <rect x="98" y="96" width="28" height="28" rx="2" fill="#2c3a52" stroke="#5a6b82"/>
+        <text x="140" y="114" fill="#cfd9e5" font-size="11.5">中和殿</text>
+        <line x1="126" y1="110" x2="137" y2="110" stroke="#5a6b82" stroke-width="1"/>
+        <!-- 太和殿（高亮） -->
+        <rect x="60" y="152" width="104" height="40" rx="2" fill="#8a6a14" stroke="#e0b23c" stroke-width="1.6"/>
+        <text x="112" y="176" fill="#ffe9ad" font-size="13" text-anchor="middle" font-weight="bold">太和殿</text>
+        <circle cx="112" cy="200" r="3.4" fill="#e0b23c"/>
+        <text x="112" y="214" fill="#e0b23c" font-size="10.5" text-anchor="middle">当前模型位置</text>
+        <!-- 广场 -->
+        <rect x="56" y="222" width="112" height="42" rx="3" fill="#1f2836" stroke="#3a4a62" stroke-dasharray="3 3"/>
+        <text x="112" y="247" fill="#8fa2b8" font-size="10.5" text-anchor="middle">殿前广场</text>
+        <!-- 太和门 -->
+        <rect x="76" y="278" width="72" height="26" rx="2" fill="#2c3a52" stroke="#5a6b82"/>
+        <text x="112" y="295" fill="#cfd9e5" font-size="11.5" text-anchor="middle">太和门</text>
+        <text x="112" y="322" fill="#77879c" font-size="10" text-anchor="middle">（示意图，非精确测绘）</text>
+      </svg>
+      <p class="doc" style="margin:8px 0 0">太和殿位于故宫外朝中轴线上，是三大殿（太和殿、中和殿、保和殿）之首：北接中和殿、保和殿，南越广场对太和门。</p>
+    </div>
+
+    <div class="panel">
+      <h2>构件介绍 <button id="clearFocus" style="display:none">✕ 取消聚焦</button></h2>
+      <div id="info"><p class="ph">单击模型中的屋顶、斗拱、柱列、台基等构件，即可聚焦此处并显示简要介绍。</p></div>
+    </div>
+
+    <div class="panel">
+      <h2>尺寸 · 参考 · 说明</h2>
+      <div class="doc">
+        <p class="k" style="margin:0 0 4px"><b>关键尺寸（据公开资料）</b></p>
+        <ul>
+          <li>面阔十一间 <b>64.02 米</b>，进深五间 <b>37.18 米</b>，建筑面积约 <b>2377 平方米</b></li>
+          <li>殿通高 <b>26.92 米</b>（自台基顶面至正脊），重檐庑殿顶，覆黄色琉璃瓦</li>
+          <li>三层汉白玉台基通高 <b>8.13 米</b>，南设御路石雕</li>
+        </ul>
+        <p class="k" style="margin:8px 0 4px"><b>主要参考</b></p>
+        <ul>
+          <li>故宫博物院官方网站「故宫博物院简介」及太和殿等建筑的公开介绍资料（dpm.org.cn）</li>
+          <li>公开出版的紫禁城建筑研究、测绘与影像资料（形制与尺度参考）</li>
+        </ul>
+        <p class="k" style="margin:8px 0 4px"><b>示意重建说明</b></p>
+        <ul>
+          <li>本模型为按公开资料绘制的<b>示意性点云重建</b>，非实测数字复原。</li>
+          <li>斗拱攒数与排列、彩画纹样、脊兽数目与形态、檐角起翘曲线、门窗棂条、匾额文字、殿内宝座/屏风/藻井，以及广场陈设（铜缸、铜龟、铜鹤）的位置数量等，<b>均为简化或示意</b>。</li>
+          <li>台基仅表现太和殿一段；三大殿共用台基的其余部分及太和门等周边建筑<b>未建模</b>，其位置见左侧示意图。</li>
+          <li>广场铺砌分缝、金砖缝路为示意。</li>
+        </ul>
+      </div>
+    </div>
+
+    <button id="resetAll" class="big">一键复位（视角 / 拆解 / 剖切 / 筛选 / 聚焦）</button>
+  </aside>
+
+  <main id="stage">
+    <button id="panelToggle">☰ 控制</button>
+    <canvas id="gl"></canvas>
+    <div id="vignette"></div>
+    <div id="hintChip">左键拖动旋转 · 滚轮缩放 · 右键/Shift 平移<br>单击构件聚焦查看介绍</div>
+    <div id="focusChip"></div>
+    <div id="errBox"></div>
+  </main>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   太和殿三维点云 · 单文件离线版
+   纯 WebGL 点云渲染，无任何外部依赖。
+   坐标约定：X 向东，Y 向上，Z 向南（大殿坐北朝南，正门朝 +Z）。
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const clamp = (v,a,b)=> v<a?a : (v>b?b:v);
+
+/* ---------- 随机与颜色 ---------- */
+let _s = 20240618;
+function rnd(){ _s = (_s*1664525 + 1013904223) >>> 0; return _s / 4294967296; }
+const R = (a,b)=> a + (b-a)*rnd();
+function jc(c, f){ f = f===undefined ? 0.12 : f; const j = 1 + (rnd()-0.5)*2*f;
+  return [c[0]*j, c[1]*j, c[2]*j]; }
+
+/* ---------- 材质与构件定义 ---------- */
+const MATS = [
+  { n:'琉璃瓦（黄琉璃瓦）',            c:'#dfa62a' },
+  { n:'木构件（柱·门窗·斗拱·彩画）',   c:'#a63a26' },
+  { n:'汉白玉（台基·栏杆·御路）',      c:'#e8e6df' },
+  { n:'地面（金砖 · 广场石材）',        c:'#8a8178' },
+  { n:'其他（青铜陈设等）',            c:'#6d6250' }
+];
+const COMPS = [
+  { n:'重檐庑殿顶', d:'太和殿覆黄色琉璃瓦，做重檐庑殿顶，是古建中等级最高的屋顶形制之一。上檐为一条正脊、四条垂脊的庑殿顶，下檐环抱一周；檐角起翘，起翘曲线为示意。' },
+  { n:'正脊 · 垂脊 · 脊兽', d:'正脊两端安鸱吻，四条垂脊上列脊兽。太和殿按最高制式使用（通说为十枚，本模型为示意简化）。' },
+  { n:'斗拱', d:'檐下斗拱层承托出檐，兼具结构与装饰作用，为清代官式做法。模型仅以简化体块示意其位置与层叠关系。' },
+  { n:'檐下彩画', d:'檐下梁枋施和玺彩画（示意），以青、绿、金为主调，为殿式建筑中最高等级的彩画。' },
+  { n:'外檐柱', d:'外檐一周朱红檐柱，构成面阔十一间、进深五间的柱网外圈，柱身通体朱红油饰。' },
+  { n:'内檐金柱', d:'殿内金柱（模型以沥粉贴金色示意）承托上部梁架，与檐柱共同组成殿内柱网。' },
+  { n:'门窗 · 匾额', d:'南面辟隔扇门，余间设窗；上层檐下悬「太和殿」匾（位置与样式为示意）。' },
+  { n:'三层汉白玉台基', d:'太和殿立于三层汉白玉须弥座式台基之上，台基通高 8.13 米，平面逐层收分，设御路踏跺。' },
+  { n:'汉白玉栏杆', d:'各层台基周匝设汉白玉栏杆，由望柱与栏板组成（简化表现）。' },
+  { n:'御路石雕', d:'御路即大殿正中斜面石雕，雕云龙凤纹（纹样为示意），是帝后升降的通道。' },
+  { n:'金砖地面', d:'殿内地面铺墁「金砖」细料方砖（规格与缝路为示意），色泽沉深温润。' },
+  { n:'殿前广场', d:'殿前为大块石材铺墁的广场，南接太和门，是外朝朝仪的所在。' },
+  { n:'殿内陈设', d:'殿中央设须弥座式平台，上置鎏金宝座与屏风，顶部藻井（均为简化示意）。' },
+  { n:'广场陈设', d:'台基前陈设铜缸、铜龟、铜鹤等（数量与位置为示意）。' },
+  { n:'梁枋', d:'额枋等大额枋构件（朱红油饰，简化表现）。' }
+];
+/* 拆解方向（米，t=1 时） */
+const EXDIR = [
+  [0, 3.4, 0], [0, 3.8, 0], [0, 2.2, 0], [0, 1.7, 0],
+  [0, 0.45, 0], [0, 0.8, 0], [0, 0.45, 0], [0, -1.0, 0],
+  [0, -0.55, 0], [0, -1.5, 0], [0, -0.25, 0], [0, -2.3, 0],
+  [0, 1.0, 0], [0, -2.3, 0], [0, 1.2, 0]
+];
+const M_TILE=0, M_WOOD=1, M_MARBLE=2, M_FLOOR=3, M_OTHER=4;
+
+/* ---------- 点云数据 ---------- */
+const POS=[], COL=[], MAT=[], CMP=[], DIR=[];
+function add(x,y,z,c,m,k){
+  POS.push(x,y,z); COL.push(c[0],c[1],c[2]); MAT.push(m); CMP.push(k);
+  DIR.push(EXDIR[k][0],EXDIR[k][1],EXDIR[k][2]);
+}
+function addJ(x,y,z,c,m,k,f){ add(x,y,z,jc(c,f),m,k); }
+
+/* 关键尺度 */
+const W=64.02, D=37.18, HW=W/2, HD=D/2;          // 大殿 64.02 × 37.18
+const BAYX=W/11, BAYZ=D/5;
+const BASE_H=8.13;                                // 台基通高
+const RIDGE_Y=BASE_H+26.92;                       // 正脊标高 35.05
+const ROOF={ ex:34.2, ez:20.6, ey:20.9, rx:17.0, ry:RIDGE_Y, lift:1.7 };
+
+/* ---------- 通用构件 ---------- */
+function boxSurf(cx,cy,cz,sx,sy,sz,col,mat,k,step,skipBottom,skipTop){
+  step = step||0.2;
+  const x0=cx-sx/2,x1=cx+sx/2, y0=cy-sy/2,y1=cy+sy/2, z0=cz-sz/2,z1=cz+sz/2;
+  const put=(x,y,z)=>addJ(x,y,z,col,mat,k,0.10);
+  if(!skipTop){
+    for(let x=x0;x<=x1+1e-6;x+=step)
+      for(let z=z0;z<=z1+1e-6;z+=step) put(x,y1,z);
+  }
+  if(!skipBottom){
+    for(let x=x0;x<=x1+1e-6;x+=step)
+      for(let z=z0;z<=z1+1e-6;z+=step) put(x,y0,z);
+  }
+  for(let x=x0;x<=x1+1e-6;x+=step){
+    for(let y=y0;y<=y1+1e-6;y+=step){ put(x,y,z0); put(x,y,z1); }
+  }
+  for(let z=z0;z<=z1+1e-6;z+=step){
+    for(let y=y0;y<=y1+1e-6;y+=step){ put(x0,y,z); put(x1,y,z); }
+  }
+}
+
+/* ---------- 1. 三层汉白玉台基（须弥座式） ---------- */
+const TIERS=[
+  { hx:39.0, hz:26.0, y0:0.0,  y1:3.00 },
+  { hx:36.0, hz:23.2, y0:3.00, y1:5.70 },
+  { hx:33.0, hz:20.7, y0:5.70, y1:BASE_H }
+];
+const MARBLE=[0.87,0.86,0.82], MARBLE_D=[0.78,0.77,0.73];
+function buildTier(t){
+  const {hx,hz,y0,y1}=t;
+  const over=0.45, bodyTop=y1-0.36;
+  // 顶面外沿水平压带（须弥座线脚）
+  const ring=(yy,rx,rz)=>{
+    for(let x=-rx;x<=rx+1e-6;x+=0.45){ addJ(x,yy,rz,MARBLE,M_MARBLE,7,0.06); addJ(x,yy,-rz,MARBLE,M_MARBLE,7,0.06); }
+    for(let z=-rz;z<=rz+1e-6;z+=0.45){ addJ(rx,yy,z,MARBLE,M_MARBLE,7,0.06); addJ(-rx,yy,z,MARBLE,M_MARBLE,7,0.06); }
+  };
+  // 下枋（外扩；顶面被腰身覆盖，仅采侧壁与压带）
+  boxSurf(0,y0+0.18,0, (hx+over*0.8)*2,0.36,(hz+over*0.8)*2, MARBLE,M_MARBLE,7,0.5,true,true);
+  ring(y0+0.36, hx+over*0.8, hz+over*0.8);
+  // 腰身（带竖向分缝明暗）
+  const step=0.55;
+  for(let s=0;s<4;s++){
+    const horiz = s<2; // s=0,1 → 前后(z=±hz)；s=2,3 → 左右(x=±hx)
+    const L = horiz? hx : hz;
+    for(let a=-L;a<=L+1e-6;a+=step){
+      for(let y=y0+0.36;y<=bodyTop+1e-6;y+=step){
+        let c=MARBLE;
+        if(((a/2.3)%1+1)%1 < 0.10) c=MARBLE_D;      // 分缝
+        const x = horiz? a : (s===2? hx:-hx);
+        const z = horiz? (s===0? hz:-hz) : a;
+        addJ(x,y,z,c,M_MARBLE,7,0.09);
+      }
+    }
+  }
+  // 地栿/顶帽（外扩薄层；顶面仅采外沿压带）
+  boxSurf(0,y1-0.18,0,(hx+0.32)*2,0.36,(hz+0.32)*2, MARBLE,M_MARBLE,7,0.5,true,true);
+  ring(y1-0.01, hx+0.32, hz+0.32);
+  // 顶面
+  for(let x=-hx;x<=hx+1e-6;x+=0.55)
+    for(let z=-hz;z<=hz+1e-6;z+=0.55)
+      addJ(x,y1+0.01,z,MARBLE,M_MARBLE,7,0.07);
+}
+TIERS.forEach(buildTier);
+
+/* ---------- 2. 汉白玉栏杆 ---------- */
+function balustrade(hx,hz,yb,k){
+  // 沿矩形周圈布望柱+栏板；在踏跺开口处跳过
+  const skip=(side,t)=>{
+    if(side===0) return Math.abs(t)<7.7;      // 南（正面大踏跺）
+    if(side===2) return Math.abs(t)<5.6;      // 北
+    return Math.abs(t)<4.5;                    // 东西
+  };
+  const sides=[ // [side, 轴向(-1/1), 固定边符号]
+    [0, 1], [1, 1], [2, -1], [3, -1]
+  ];
+  for(const [side,sgn] of sides){
+    const horiz = side<2;
+    const L = horiz? hx-0.25 : hz-0.25;
+    const n=Math.max(2,Math.floor(2*L/1.9));
+    let lastOK=null, lastT=null;
+    for(let i=0;i<=n;i++){
+      const tt=-L+2*L*i/n;
+      const ok=!skip(side,tt);
+      let x,z;
+      if(side===0){x=tt; z=hz-0.25;}
+      else if(side===2){x=tt; z=-(hz-0.25);}
+      else if(side===1){x=hx-0.25; z=tt;}
+      else {x=-(hx-0.25); z=tt;}
+      if(ok){
+        // 望柱：一串点 + 柱头
+        for(let y=yb+0.05;y<=yb+1.12;y+=0.13) addJ(x,y,z,MARBLE,M_MARBLE,k,0.06);
+        addJ(x,yb+1.22,z,[0.92,0.91,0.87],M_MARBLE,k,0.05);
+        addJ(x+0.09,yb+1.18,z,MARBLE,M_MARBLE,k,0.05);
+        addJ(x-0.09,yb+1.18,z,MARBLE,M_MARBLE,k,0.05);
+        addJ(x,yb+1.18,z+0.09,MARBLE,M_MARBLE,k,0.05);
+        addJ(x,yb+1.18,z-0.09,MARBLE,M_MARBLE,k,0.05);
+        if(lastOK!==null){
+          // 栏板（稀疏点阵）
+          for(let r=0;r<3;r++){
+            const yy=yb+0.22+r*0.20;
+            for(let u=0.16;u<0.85;u+=0.17){
+              const xx=lastT+(tt-lastT)*u, zz=(side<2)? (side===0? hz-0.25 : -(hz-0.25)) : tt;
+              const XZ=(side<2)? [xx, (side===0? hz-0.25:-(hz-0.25))] : [ (side===1? hx-0.25 : -(hx-0.25)), xx ];
+              addJ(XZ[0],yy,XZ[1],MARBLE,M_MARBLE,k,0.08);
+            }
+          }
+          // 寻杖（顶部横杆）
+          for(let u=0.08;u<0.93;u+=0.2){
+            const xx=lastT+(tt-lastT)*u;
+            const XZ=(side<2)? [xx,(side===0? hz-0.25:-(hz-0.25))] : [(side===1? hx-0.25:-(hx-0.25)), xx];
+            addJ(XZ[0],yb+1.02,XZ[1],MARBLE,M_MARBLE,k,0.05);
+          }
+        }
+        lastOK=tt;
+      } else lastOK=null;
+      lastT=tt;
+    }
+  }
+}
+TIERS.forEach((t,i)=>balustrade(t.hx,t.hz,t.y1,8));
+
+/* ---------- 3. 踏跺与御路 ---------- */
+function stairs(ox,oz,dx,dz,width,y0,y1,n){
+  const len=Math.hypot(dx,dz); dx/=len; dz/=len;
+  const px=-dz, pz=dx;
+  const h=(y1-y0)/n, t=len/n, s=0.22;
+  const col=MARBLE;
+  for(let kk=0;kk<n;kk++){
+    const yT=y0+(kk+1)*h;
+    for(let d=kk*t; d<(kk+1)*t+1e-6; d+=s){
+      for(let w=-width/2; w<=width/2+1e-6; w+=s){
+        addJ(ox+dx*d+px*w, yT, oz+dz*d+pz*w, col,M_MARBLE,7,0.08);
+      }
+    }
+    for(let y=y0+kk*h; y<yT; y+=s){
+      for(let w=-width/2; w<=width/2+1e-6; w+=s){
+        addJ(ox+dx*kk*t+px*w, y, oz+dz*kk*t+pz*w, col,M_MARBLE,7,0.08);
+      }
+    }
+  }
+}
+stairs(0,30.5, 0,-1, 14, 0,BASE_H,38);   // 南·正中（大踏跺）
+stairs( 12.6,29.6, 0,-1, 4.6, 0,BASE_H,34);
+stairs(-12.6,29.6, 0,-1, 4.6, 0,BASE_H,34);
+stairs(0,-30.2, 0, 1, 9, 0,BASE_H,36);   // 北
+stairs(42.2, 0, -1,0, 7, 0,BASE_H,36);   // 东
+stairs(-42.2,0, 1, 0, 7, 0,BASE_H,36);   // 西
+/* 御路（正中斜面雕刻，示意云龙纹） */
+{
+  const ylu=[0.80,0.82,0.84];
+  for(let z=30.5; z>=20.7-1e-6; z-=0.13){
+    const yBase=BASE_H*(30.5-z)/9.8;
+    for(let x=-1.7; x<=1.7+1e-6; x+=0.16){
+      let c=ylu.slice();
+      const pat=Math.sin(x*3.4+z*1.7)*Math.sin(x*1.9-z*2.6);
+      c=[c[0]*(1+0.09*pat), c[1]*(1+0.09*pat), c[2]*(1+0.07*pat)];
+      if(Math.abs(x)>1.45) c=[0.55,0.57,0.60];  // 边框
+      addJ(x, yBase+0.10, z, c, M_MARBLE, 9, 0.05);
+    }
+  }
+}
+
+/* ---------- 4. 柱（外檐朱柱 + 内檐金柱） ---------- */
+const RED=[0.62,0.17,0.11], GOLD=[0.78,0.60,0.24];
+function column(x,z,r,y0,y1,col,k){
+  const na=Math.max(10,Math.round(2*Math.PI*r/0.24));
+  const nr=Math.max(6,Math.round((y1-y0)/0.42));
+  for(let j=0;j<=nr;j++){
+    const y=y0+(y1-y0)*j/nr;
+    for(let i=0;i<na;i++){
+      const a=2*Math.PI*i/na + j*0.13;
+      addJ(x+Math.cos(a)*r, y, z+Math.sin(a)*r, col, M_WOOD, k, 0.10);
+    }
+  }
+}
+const xs=[],zs=[];
+for(let i=0;i<=11;i++) xs.push(-HW+i*BAYX);
+for(let j=0;j<=5;j++)  zs.push(-HD+j*BAYZ);
+for(let i=0;i<=11;i++){ column(xs[i],-HD,0.62,BASE_H,15.35,RED,4); column(xs[i], HD,0.62,BASE_H,15.35,RED,4); }
+for(let j=0;j<=5;j++){  column(-HW,zs[j],0.62,BASE_H,15.35,RED,4); column( HW,zs[j],0.62,BASE_H,15.35,RED,4); }
+// 内檐金柱（内缩一间的柱环）
+{
+  const gx=[],gz=[];
+  for(let i=0;i<=9;i++) gx.push(-HW+2*BAYX+i*BAYX);
+  for(let j=0;j<=3;j++) gz.push(-HD+2*BAYZ+j*BAYZ);
+  for(const x of gx){ column(x,-HD+BAYZ,0.74,BASE_H,21.1,GOLD,5); column(x, HD-BAYZ,0.74,BASE_H,21.1,GOLD,5); }
+  for(const z of gz){ column(-HW+BAYX,z,0.74,BASE_H,21.1,GOLD,5); column( HW-BAYX,z,0.74,BASE_H,21.1,GOLD,5); }
+}
+
+/* ---------- 5. 梁枋（额枋） ---------- */
+function ringBeam(y0,y1,k){
+  const hw=HW+0.31, hd=HD+0.31;
+  const col=[0.58,0.16,0.11];
+  const side=(ax,sgn)=>{
+    const L=(ax==='x')? hw:hd;
+    for(let t=-L;t<=L+1e-6;t+=0.45){
+      for(let y=y0;y<=y1+1e-6;y+=0.24){
+        let x,z;
+        if(ax==='x'){ x=t; z=sgn*hd; } else { x=sgn*hw; z=t; }
+        addJ(x,y,z,col,M_WOOD,k,0.09);
+      }
+    }
+  };
+  side('x',1); side('x',-1); side('z',1); side('z',-1);
+}
+ringBeam(14.75,15.45,14);
+ringBeam(20.45,21.15,14);
+
+/* ---------- 6. 檐下彩画（简化） ---------- */
+function paintBand(y0,y1,k){
+  const hw=HW+0.34, hd=HD+0.34;
+  const BL=[0.13,0.28,0.52], GR=[0.12,0.40,0.33], GD=[0.80,0.64,0.28];
+  let seg=0;
+  const walk=(ax,sgn)=>{
+    const L=(ax==='x')? hw:hd;
+    for(let t=-L;t<=L+1e-6;t+=0.40){
+      seg++;
+      const base=(seg%2===0)?BL:GR;
+      for(let y=y0;y<=y1+1e-6;y+=0.26){
+        let c=base.slice();
+        if(rnd()<0.05) c=GD.slice();
+        let x,z;
+        if(ax==='x'){ x=t; z=sgn*hd; } else { x=sgn*hw; z=t; }
+        addJ(x,y,z,c,M_WOOD,k,0.10);
+      }
+    }
+  };
+  walk('x',1); walk('x',-1); walk('z',1); walk('z',-1);
+}
+paintBand(15.50,16.02,3);
+paintBand(19.90,20.42,3);
+
+/* ---------- 7. 斗拱（简化体块） ---------- */
+function dougongCluster(x,z,alongX,k){
+  const colB=[0.15,0.32,0.30]; // 青绿为主
+  const y=15.55;
+  boxSurf(x, y+0.10, z, 0.5,0.2,0.5, colB,M_WOOD,k,0.22,true);
+  if(alongX){
+    boxSurf(x, y+0.30, z, 1.05,0.15,0.26, colB,M_WOOD,k,0.22,true);
+    boxSurf(x, y+0.30, z+0.42, 0.26,0.15,0.85, colB,M_WOOD,k,0.22,true);
+    boxSurf(x, y+0.52, z+0.62, 0.3,0.16,0.3,  colB,M_WOOD,k,0.22,true);
+  }else{
+    boxSurf(x, y+0.30, z, 0.26,0.15,1.05, colB,M_WOOD,k,0.22,true);
+    boxSurf(x+0.42, y+0.30, z, 0.85,0.15,0.26, colB,M_WOOD,k,0.22,true);
+    boxSurf(x+0.62, y+0.52, z, 0.3,0.16,0.3, colB,M_WOOD,k,0.22,true);
+  }
+}
+function dougongRing(off, k){
+  const hw=HW+off, hd=HD+off;
+  for(let x=-hw+1; x<=hw-1; x+=2.2){ dougongCluster(x, hd, true, k); dougongCluster(x, -hd, true, k); }
+  for(let z=-hd+1; z<=hd-1; z+=2.2){ dougongCluster(hw, z, false, k); dougongCluster(-hw, z, false, k); }
+}
+dougongRing(0.55, 2);   // 下檐斗拱（高度基准在函数内固定）
+
+/* ---------- 8. 门窗（一层 + 二层）与匾额 ---------- */
+function wallFace(side, y0, y1, bays, type, k){
+  // side: 0南(+z) 1北(-z) 2东(+x) 3西(-x)；bays: 每间宽度
+  const faceOff=(side===0)? HD+0.03 : (side===1)? -(HD+0.03) : 0;
+  const sideOff=(side===2)? HW+0.03 : (side===3)? -(HW+0.03) : 0;
+  const L=(side<2)? HW : HD;
+  const step=(y1-y0)>5? 0.28:0.30;
+  for(let b=0;b<bays;b++){
+    const c0=-L+b*2*L/bays, c1=c0+2*L/bays;
+    const isDoor=(side===0 && (y1-y0)>5 && b>=4 && b<=6);
+    for(let t=c0+0.15;t<=c1-0.15;t+=step){
+      for(let y=y0;y<=y1;y+=step){
+        let x,z;
+        if(side<2){ x=t; z=faceOff; } else { x=sideOff; z=t; }
+        let col, lattice=false;
+        const u=t, v=y;
+        if(isDoor){
+          col=(y<9.5)? [0.56,0.17,0.12] : [0.56,0.17,0.12];
+          if(((u%0.42)+0.42)%0.42<0.08 || ((v%1.08)+1.08)%1.08<0.07) lattice=true;
+        }else{
+          col=[0.40,0.13,0.10];
+          if(((u%0.40)+0.40)%0.40<0.07 || ((v%1.05)+1.05)%1.05<0.06) lattice=true;
+        }
+        if(lattice) col=[0.68,0.54,0.27];
+        addJ(x,y,z,col,M_WOOD,k,0.10);
+      }
+    }
+  }
+}
+wallFace(0, 8.35,15.20, 11,'door',6);   // 南·一层（中三间隔扇门）
+wallFace(1, 8.35,15.20, 11,'win', 6);   // 北·一层
+wallFace(2, 8.35,15.20, 5, 'win', 6);   // 东·一层
+wallFace(3, 8.35,15.20, 5, 'win', 6);   // 西·一层
+wallFace(0, 17.10,20.50, 11,'win',6);   // 南·二层
+wallFace(1, 17.10,20.50, 11,'win',6);
+wallFace(2, 17.10,20.50, 5,'win',6);
+wallFace(3, 17.10,20.50, 5,'win',6);
+/* 匾额（南檐下，示意） */
+{
+  const z=HD+0.30;
+  for(let x=-2.7;x<=2.7;x+=0.14){
+    for(let y=18.3;y<=20.0;y+=0.14){
+      const border=(Math.abs(Math.abs(x)-2.55)<0.14)||(Math.abs(y-19.15-0.85)<0.02)||(Math.abs(y-18.42)<0.09)||(Math.abs(y-19.88)<0.09);
+      let c;
+      if(border) c=[0.80,0.64,0.28];
+      else{
+        c=[0.10,0.14,0.30];
+        // 以点阵暗示「太和殿」三字
+        const cx=Math.round(x/1.7)*1.7;
+        if(Math.abs(x-cx)<0.55){
+          const gx=((x-cx)%0.28+0.28)%0.28, gy=((y-19.15)%0.3+0.3)%0.3;
+          if(gx<0.07||gy<0.06) c=[0.82,0.68,0.30];
+        }
+      }
+      addJ(x,y,z,c,M_WOOD,6,0.06);
+    }
+  }
+}
+
+/* ---------- 9. 屋顶 ---------- */
+function roofY(t,u){
+  const g=t*(0.30+0.70*t);
+  const lift=ROOF.lift*Math.pow(Math.abs(u),3.2)*Math.pow(1-t,1.25);
+  return ROOF.ey+(ROOF.ry-ROOF.ey)*g+lift;
+}
+function buildRoof(){
+  const TILE=[0.87,0.65,0.11], TILE_D=[0.52,0.36,0.07];
+  // 前后坡
+  for(const sgn of [1,-1]){
+    for(let i=0;i<=46;i++){
+      const t=i/46, xmax=ROOF.ex-(ROOF.ex-ROOF.rx)*t, z=ROOF.ez*(1-t)*sgn;
+      const nx=Math.max(8,Math.round(2*xmax/0.5));
+      for(let j=0;j<=nx;j++){
+        const u=-1+2*j/nx, x=u*xmax;
+        let sh=1+0.09*Math.sin(z*6.2)+0.04*Math.sin(z*12.7+1.3);
+        if(t<0.05) sh*=0.72;
+        addJ(x, roofY(t,u), z, [TILE[0]*sh,TILE[1]*sh,TILE[2]*sh], M_TILE,0,0.06);
+      }
+    }
+  }
+  // 左右坡
+  for(const sgn of [1,-1]){
+    for(let i=0;i<=40;i++){
+      const t=i/40, x=sgn*(ROOF.ex-(ROOF.ex-ROOF.rx)*t), zspan=ROOF.ez*(1-t);
+      const nz=Math.max(6,Math.round(2*zspan/0.5));
+      for(let j=0;j<=nz;j++){
+        const s=-1+2*j/nz, z=s*zspan;
+        let sh=1+0.09*Math.sin(x*6.2)+0.04*Math.sin(x*12.7+1.3);
+        if(t<0.05) sh*=0.72;
+        addJ(x, roofY(t,s), z, [TILE[0]*sh,TILE[1]*sh,TILE[2]*sh], M_TILE,0,0.06);
+      }
+    }
+  }
+  // 檐口下挂（望板，简化）
+  const SOF=[0.33,0.15,0.10];
+  for(const sgn of [1,-1]){
+    for(let i=0;i<=12;i++){
+      const t=(i/12)*0.30, xmax=ROOF.ex-(ROOF.ex-ROOF.rx)*t, z=ROOF.ez*(1-t)*sgn;
+      const nx=Math.max(6,Math.round(2*xmax/0.85));
+      for(let j=0;j<=nx;j++){
+        const u=-1+2*j/nx;
+        addJ(u*xmax, roofY(t,u)-0.38, z, SOF, M_WOOD,0,0.08);
+      }
+    }
+  }
+}
+buildRoof();
+/* 下檐（腰檐）环 */
+{
+  const TILE=[0.85,0.63,0.11];
+  const strip=(yEaveY, sgn, isZ)=>{
+    for(let i=0;i<=14;i++){
+      const t=i/14;
+      for(let j=0;j<=Math.round((isZ?70:42.4)/0.5);j++){
+        const L=isZ?35:21.2;
+        const a=-L+2*L*j/Math.round((isZ?70:42.4)/0.5);
+        const u=a/L;
+        const lift=0.9*Math.pow(Math.abs(u),3)*Math.pow(1-t,1.2);
+        let sh=1+0.08*Math.sin(t*21)+0.03*Math.sin(t*37);
+        if(t<0.08) sh*=0.75;
+        const y=yEaveY+2.0*t+lift;
+        if(isZ) addJ(a, y, (21.2-2.7*t)*sgn, [TILE[0]*sh,TILE[1]*sh,TILE[2]*sh], M_TILE,0,0.06);
+        else    addJ((35-3.0*t)*sgn, y, a, [TILE[0]*sh,TILE[1]*sh,TILE[2]*sh], M_TILE,0,0.06);
+      }
+    }
+  };
+  strip(14.9, 1,true); strip(14.9,-1,true);
+  strip(14.9, 1,false); strip(14.9,-1,false);
+}
+/* 上檐斗拱（位于二层檐口下） */
+function dougongUpper(){
+  const colB=[0.15,0.32,0.30];
+  const hw=HW+0.55, hd=HD+0.55, y=20.35;
+  const put=(x,z,alongX)=>{
+    boxSurf(x, y+0.10, z, 0.5,0.2,0.5, colB,M_WOOD,2,0.22,true);
+    if(alongX){
+      boxSurf(x, y+0.30, z, 1.05,0.15,0.26, colB,M_WOOD,2,0.22,true);
+      boxSurf(x, y+0.30, z+0.42*(z>0?1:-1), 0.26,0.15,0.85, colB,M_WOOD,2,0.22,true);
+      boxSurf(x, y+0.52, z+0.62*(z>0?1:-1), 0.3,0.16,0.3, colB,M_WOOD,2,0.22,true);
+    }else{
+      boxSurf(x, y+0.30, z, 0.26,0.15,1.05, colB,M_WOOD,2,0.22,true);
+      boxSurf(x+0.42*(x>0?1:-1), y+0.30, z, 0.85,0.15,0.26, colB,M_WOOD,2,0.22,true);
+      boxSurf(x+0.62*(x>0?1:-1), y+0.52, z, 0.3,0.16,0.3, colB,M_WOOD,2,0.22,true);
+    }
+  };
+  for(let x=-hw+1;x<=hw-1;x+=2.2){ put(x, hd,true); put(x,-hd,true); }
+  for(let z=-hd+1;z<=hd-1;z+=2.2){ put(hw,z,false); put(-hw,z,false); }
+}
+dougongUpper();
+
+/* ---------- 10. 屋脊与脊饰 ---------- */
+{
+  const RIDGE=[0.62,0.44,0.09], RIDGE_D=[0.50,0.34,0.07], BEAST=[0.76,0.57,0.16];
+  // 正脊
+  for(let x=-17.6;x<=17.6;x+=0.22){
+    for(let z=-1;z<=1+1e-6;z+=0.22){
+      addJ(x,36.45,z,RIDGE,M_TILE,1,0.07);
+      if(Math.abs(z)<0.18) addJ(x,35.9,z*0.4,[0.42,0.30,0.06],M_TILE,1,0.06);
+    }
+    for(let y=34.95;y<=36.45;y+=0.22){ addJ(x,y,-1,RIDGE_D,M_TILE,1,0.07); addJ(x,y,1,RIDGE_D,M_TILE,1,0.07); }
+  }
+  // 鸱吻（简化）
+  for(const s of [1,-1]){
+    boxSurf(s*17.9, 37.6, 0, 1.25,3.3,1.7, RIDGE_D,M_TILE,1,0.26,true);
+    boxSurf(s*17.3, 39.3, 0, 0.9,1.1,1.3, RIDGE_D,M_TILE,1,0.26,true);
+    boxSurf(s*18.55,38.5, 0, 0.5,1.6,0.9, RIDGE_D,M_TILE,1,0.26,true);
+  }
+  // 垂脊（四条，沿戗脊线并跟随檐角起翘）与脊兽
+  const corners=[[34.2,20.6],[34.2,-20.6],[-34.2,20.6],[-34.2,-20.6]];
+  const hipY=(s)=> ROOF.ry+(ROOF.ey-ROOF.ry)*s + ROOF.lift*Math.pow(s,1.25);
+  for(let ci=0;ci<4;ci++){
+    const cx=corners[ci][0], cz=corners[ci][1];
+    const rx=(cx>0)?17:-17;
+    for(let s=0;s<=1;s+=0.008){
+      const x=rx+(cx-rx)*s, z=cz*s, y=hipY(s);
+      addJ(x,y+0.55,z,RIDGE,M_TILE,1,0.06);
+      addJ(x+0.5,y+0.15,z,RIDGE,M_TILE,1,0.06);
+      addJ(x-0.5,y+0.15,z,RIDGE,M_TILE,1,0.06);
+      addJ(x,y+0.15,z+0.4,RIDGE,M_TILE,1,0.06);
+      addJ(x,y+0.15,z-0.4,RIDGE,M_TILE,1,0.06);
+    }
+    // 脊兽：10 枚（含戗兽/行什，示意）
+    for(let bi=0;bi<10;bi++){
+      const s=0.62+0.36*bi/9;
+      const x=rx+(cx-rx)*s, z=cz*s, y=hipY(s)+0.85;
+      const r=(bi===9)?0.26:0.17;
+      for(let a=0;a<6.28;a+=1.0){
+        addJ(x+Math.cos(a)*r, y+Math.sin(a*2)*r*0.5, z+Math.sin(a)*r, BEAST,M_TILE,1,0.08);
+      }
+      addJ(x,y+r*0.9,z,BEAST,M_TILE,1,0.06);
+    }
+  }
+}
+
+/* ---------- 11. 殿内：金砖地面、陈设、藻井 ---------- */
+{
+  // 金砖地面
+  for(let x=-31.4;x<=31.4;x+=0.55){
+    for(let z=-17.9;z<=17.9;z+=0.55){
+      let c=[0.30,0.27,0.24];
+      if((((x/2.33)%1)+1)%1<0.05 || (((z/2.33)%1)+1)%1<0.05) c=[0.22,0.20,0.18];
+      addJ(x, BASE_H+0.03, z, c, M_FLOOR,10,0.10);
+    }
+  }
+  // 须弥座式平台 + 宝座 + 屏风（简化）
+  const PLAT=[0.60,0.18,0.12], PLATG=[0.75,0.60,0.30];
+  boxSurf(0, BASE_H+0.81, -3, 10,1.62,8, PLAT,M_WOOD,12,0.30,true);
+  for(let x=-5;x<=5;x+=0.3) for(let z=-7;z<=1;z+=0.3) addJ(x,BASE_H+1.63,z,PLATG,M_WOOD,12,0.08);
+  boxSurf(0, BASE_H+2.1, -5.5, 1.7,1.0,1.5, [0.80,0.64,0.26],M_WOOD,12,0.17,true);   // 宝座座
+  boxSurf(0, BASE_H+3.0, -6.2, 1.6,1.6,0.25,[0.80,0.64,0.26],M_WOOD,12,0.17,true);   // 屏风/背屏
+  boxSurf(0, BASE_H+2.9, -8.6, 9,3.6,0.35, [0.78,0.62,0.25],M_WOOD,12,0.24,true);    // 屏风
+  for(let x=-4.4;x<=4.4;x+=0.3) for(let y=BASE_H+1.3;y<=BASE_H+4.5;y+=0.3)
+    if(((x%0.9)+0.9)%0.9<0.1) addJ(x,y,-8.42,[0.62,0.16,0.11],M_WOOD,12,0.08);
+  // 藻井（简化：同心圆环）
+  for(let r=0.5;r<=3.4;r+=0.28){
+    const n=Math.max(12,Math.round(2*Math.PI*r/0.22));
+    for(let i=0;i<n;i++){
+      const a=2*Math.PI*i/n;
+      addJ(Math.cos(a)*r, 20.7, -4.5+Math.sin(a)*r, [0.82,0.66,0.30],M_WOOD,12,0.09);
+    }
+  }
+  for(let i=0;i<26;i++){
+    const a=rnd()*6.28, r=rnd()*0.5;
+    addJ(Math.cos(a)*r, 20.75+rnd()*0.2, -4.5+Math.sin(a)*r, [0.86,0.72,0.34],M_WOOD,12,0.1);
+  }
+}
+
+/* ---------- 12. 殿前广场与地面 ---------- */
+{
+  const STONE=[0.58,0.55,0.50], STONE_D=[0.46,0.44,0.40];
+  const plaza=(x0,x1,z0,z1,step)=>{
+    for(let x=x0;x<=x1+1e-6;x+=step){
+      for(let z=z0;z<=z1+1e-6;z+=step){
+        let c=STONE;
+        if((((x/2.42)%1)+1)%1<0.04 || (((z/2.42)%1)+1)%1<0.04) c=STONE_D;
+        addJ(x, 0.02, z, c, M_FLOOR,11,0.09);
+      }
+    }
+  };
+  plaza(-62,62, 27.5,88, 0.95);    // 南广场
+  plaza(-47,47, -29,27.5, 0.95);   // 台基周边
+}
+/* 广场陈设（示意）：铜缸×2、铜龟、铜鹤 */
+{
+  const BRZ=[0.45,0.40,0.31], GILT=[0.70,0.55,0.28];
+  const vat=(x,z)=>{
+    boxSurf(x,0.45,z, 2.4,0.9,2.4, MARBLE,M_MARBLE,13,0.30,true);
+    const r=0.95;
+    for(let y=0.9;y<=2.6;y+=0.17){
+      for(let a=0;a<6.28;a+=0.32){
+        addJ(x+Math.cos(a)*r, y, z+Math.sin(a)*r, GILT,M_OTHER,13,0.10);
+      }
+    }
+    for(let a=0;a<6.28;a+=0.3){
+      addJ(x+Math.cos(a)*(r+0.08), 2.62, z+Math.sin(a)*(r+0.08), [0.55,0.42,0.20],M_OTHER,13,0.08);
+    }
+  };
+  vat(11,33); vat(-11,33);
+  // 铜鹤（东）
+  {
+    const x=18,z=34;
+    boxSurf(x,0.3,z, 2.2,0.6,2.2, MARBLE,M_MARBLE,13,0.30,true);
+    for(let i=0;i<=26;i++){ // 身体
+      const a=i/26*Math.PI;
+      addJ(x+Math.cos(a)*0.7, 1.7+Math.sin(a)*0.5, z, BRZ,M_OTHER,13,0.1);
+      addJ(x+Math.cos(a)*0.5, 1.7+Math.sin(a)*0.35, z+ (i%2?0.25:-0.25), BRZ,M_OTHER,13,0.1);
+    }
+    for(let i=0;i<=14;i++){ // 颈
+      const t=i/14;
+      addJ(x-0.55+t*0.35, 2.1+t*1.15, z, BRZ,M_OTHER,13,0.08);
+      addJ(x-0.55+t*0.35+0.1, 2.1+t*1.15, z+ (i%2?0.08:-0.08), BRZ,M_OTHER,13,0.08);
+    }
+    addJ(x-0.28,3.35,z,[0.5,0.45,0.35],M_OTHER,13,0.05);
+    addJ(x-0.05,3.32,z+0.16,[0.6,0.5,0.3],M_OTHER,13,0.05); // 喙
+    addJ(x-0.1,1.15,z-0.2,BRZ,M_OTHER,13,0.06); addJ(x-0.1,0.7,z-0.2,BRZ,M_OTHER,13,0.06); // 腿
+    addJ(x+0.2,1.15,z+0.2,BRZ,M_OTHER,13,0.06); addJ(x+0.2,0.7,z+0.2,BRZ,M_OTHER,13,0.06);
+  }
+  // 铜龟（西）
+  {
+    const x=-18,z=34;
+    boxSurf(x,0.3,z, 2.2,0.6,2.2, MARBLE,M_MARBLE,13,0.30,true);
+    for(let i=0;i<=30;i++){
+      const a=i/30*Math.PI;
+      addJ(x+Math.cos(a)*0.85, 0.6+Math.sin(a)*0.55, z, BRZ,M_OTHER,13,0.1);
+      addJ(x+Math.cos(a)*0.6, 0.6+Math.sin(a)*0.4, z+(i%2?0.3:-0.3), BRZ,M_OTHER,13,0.1);
+    }
+    addJ(x+0.95,0.85,z,BRZ,M_OTHER,13,0.06); addJ(x+1.1,0.9,z,BRZ,M_OTHER,13,0.06); // 头
+    for(const [dx,dz] of [[0.5,0.4],[0.5,-0.4],[-0.5,0.4],[-0.5,-0.4]])
+      addJ(x+dx,0.45,z+dz,BRZ,M_OTHER,13,0.06);
+    addJ(x-1.0,0.62,z,BRZ,M_OTHER,13,0.06); // 尾
+  }
+}
+
+/* ---------- 数据整理 ---------- */
+const N=POS.length/3;
+const POSf=new Float32Array(POS), COLf=new Float32Array(COL),
+      MATf=new Float32Array(MAT), CMPf=new Float32Array(CMP), DIRf=new Float32Array(DIR);
+const MAT_COUNT=[0,0,0,0,0];
+for(let i=0;i<N;i++) MAT_COUNT[MATf[i]]++;
+const COMP_BOUNDS=[];
+for(let k=0;k<COMPS.length;k++){
+  COMP_BOUNDS.push({min:[1e9,1e9,1e9],max:[-1e9,-1e9,-1e9],center:[0,0,0],radius:1,count:0});
+}
+for(let i=0;i<N;i++){
+  const k=CMPf[i]|0, b=COMP_BOUNDS[k];
+  const x=POS[i*3],y=POS[i*3+1],z=POS[i*3+2];
+  b.count++;
+  if(x<b.min[0])b.min[0]=x; if(y<b.min[1])b.min[1]=y; if(z<b.min[2])b.min[2]=z;
+  if(x>b.max[0])b.max[0]=x; if(y>b.max[1])b.max[1]=y; if(z>b.max[2])b.max[2]=z;
+  b.center[0]+=x; b.center[1]+=y; b.center[2]+=z;
+}
+for(const b of COMP_BOUNDS){
+  if(b.count){ b.center[0]/=b.count; b.center[1]/=b.count; b.center[2]/=b.count;
+    const dx=Math.max(b.max[0]-b.center[0],b.center[0]-b.min[0]);
+    const dy=Math.max(b.max[1]-b.center[1],b.center[1]-b.min[1]);
+    const dz=Math.max(b.max[2]-b.center[2],b.center[2]-b.min[2]);
+    b.radius=Math.sqrt(dx*dx+dy*dy+dz*dz);
+  }
+}
+
+/* ---------- WebGL ---------- */
+const canvas=$('gl');
+let gl=null;
+try{
+  gl=canvas.getContext('webgl2',{antialias:true})||canvas.getContext('webgl',{antialias:true});
+}catch(e){}
+if(!gl){
+  $('errBox').style.display='grid';
+  $('errBox').textContent='当前浏览器不支持 WebGL，无法显示点云。请使用较新的 Chrome / Edge / Safari / Firefox 打开。';
+  throw new Error('no webgl');
+}
+const VS=`
+attribute vec3 aPos;
+attribute vec3 aCol;
+attribute float aMat;
+attribute float aComp;
+attribute vec3 aDir;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform float uExpl;
+uniform float uClipY;  // <-900 表示关闭；否则为切面高度（可为任意值）
+uniform float uClipZ;  // <-900 表示关闭；否则为切面位置（可为负）
+uniform float uMask;
+uniform float uFocus;
+uniform float uScale;
+varying vec3 vCol;
+void main(){
+  float bit=mod(floor(uMask/pow(2.0,aMat)),2.0);
+  if(bit<0.5){ gl_Position=vec4(0.0,0.0,2.0,1.0); return; }
+  vec3 p=aPos+aDir*uExpl;
+  if(uClipY>-900.0 && p.y>uClipY){ gl_Position=vec4(0.0,0.0,2.0,1.0); return; }
+  if(uClipZ>-900.0 && p.z>uClipZ){ gl_Position=vec4(0.0,0.0,2.0,1.0); return; }
+  vec4 vp=uView*vec4(p,1.0);
+  gl_Position=uProj*vp;
+  float d=max(0.1,-vp.z);
+  float s=uScale/d;
+  if(uFocus>=0.0 && abs(aComp-uFocus)<0.5) s*=1.3;
+  gl_PointSize=clamp(s,1.35,8.0);
+  vec3 c=aCol;
+  float hi=0.0;
+  if(uFocus>=0.0){
+    if(abs(aComp-uFocus)<0.5){ c=c*1.15+0.03; hi=1.0; }
+    else{ c=c*0.22; }
+  }
+  if(uClipY>-900.0 && abs(p.y-uClipY)<0.22) hi=max(hi,0.55);
+  if(uClipZ>-900.0 && abs(p.z-uClipZ)<0.22) hi=max(hi,0.55);
+  vCol=mix(c,vec3(1.0,0.95,0.72),hi*0.35);
+}`;
+const FS=`
+precision mediump float;
+varying vec3 vCol;
+void main(){
+  vec2 d=gl_PointCoord-0.5;
+  if(dot(d,d)>0.25) discard;
+  gl_FragColor=vec4(vCol,1.0);
+}`;
+function makeShader(type,src){
+  const s=gl.createShader(type);
+  gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+const prog=gl.createProgram();
+gl.attachShader(prog,makeShader(gl.VERTEX_SHADER,VS));
+gl.attachShader(prog,makeShader(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);
+if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const A={
+  pos:gl.getAttribLocation(prog,'aPos'), col:gl.getAttribLocation(prog,'aCol'),
+  mat:gl.getAttribLocation(prog,'aMat'), comp:gl.getAttribLocation(prog,'aComp'),
+  dir:gl.getAttribLocation(prog,'aDir')
+};
+const U={};
+['uProj','uView','uExpl','uClipY','uClipZ','uMask','uFocus','uScale'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+function bindAttr(loc,arr,size){
+  const b=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,b);
+  gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);
+}
+bindAttr(A.pos,POSf,3); bindAttr(A.col,COLf,3); bindAttr(A.mat,MATf,1);
+bindAttr(A.comp,CMPf,1); bindAttr(A.dir,DIRf,3);
+gl.enable(gl.DEPTH_TEST);
+gl.depthFunc(gl.LESS);
+gl.depthMask(true);
+gl.disable(gl.BLEND);
+gl.clearColor(0.055,0.070,0.090,1.0);
+
+/* ---------- 矩阵 ---------- */
+function persp(fovy,aspect,n,f){
+  const t=1/Math.tan(fovy/2);
+  return [t/aspect,0,0,0, 0,t,0,0, 0,0,(f+n)/(n-f),-1, 0,0,2*f*n/(n-f),0];
+}
+function lookAt(e,c,u){
+  let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2];
+  let l=Math.hypot(zx,zy,zz)||1; zx/=l;zy/=l;zz/=l;
+  let xx=u[1]*zz-u[2]*zy, xy=u[2]*zx-u[0]*zz, xz=u[0]*zy-u[1]*zx;
+  l=Math.hypot(xx,xy,xz)||1; xx/=l;xy/=l;xz/=l;
+  const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+  return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+    -(xx*e[0]+xy*e[1]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1];
+}
+function mul(a,b){
+  const o=new Array(16);
+  for(let c=0;c<4;c++)for(let r=0;r<4;r++){
+    o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+  }
+  return o;
+}
+
+/* ---------- 状态 ---------- */
+const FOV=42*Math.PI/180, NEAR=0.5, FAR=900;
+const INIT={ yaw:0.42, pitch:0.40, dist:125, target:[0,13,0] };
+const state={
+  yaw:INIT.yaw, pitch:INIT.pitch, dist:INIT.dist, target:INIT.target.slice(),
+  explode:0, clipYon:false, clipY:20, clipZon:false, clipZ:0,
+  mask:31, focus:-1
+};
+let anim=null;
+let VIEW=persp(1,1,NEAR,FAR), PROJE=VIEW;
+let cssW=800, cssH=600;
+
+function fitDist(radius,aspect){
+  const d=radius/Math.tan(FOV/2)*Math.max(1,1/Math.max(aspect,0.2));
+  return clamp(d*1.08,16,400);
+}
+function computeView(){
+  const cp=Math.cos(state.pitch), sp=Math.sin(state.pitch);
+  const eye=[
+    state.target[0]+state.dist*cp*Math.sin(state.yaw),
+    state.target[1]+state.dist*sp,
+    state.target[2]+state.dist*cp*Math.cos(state.yaw)
+  ];
+  VIEW=lookAt(eye,state.target,[0,1,0]);
+  const aspect=cssW/Math.max(1,cssH);
+  PROJE=persp(FOV,aspect,NEAR,FAR);
+}
+
+/* ---------- 渲染循环 ---------- */
+function resize(){
+  const rect=$('stage').getBoundingClientRect();
+  cssW=Math.max(2,rect.width); cssH=Math.max(2,rect.height);
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr);
+  gl.viewport(0,0,canvas.width,canvas.height);
+}
+if(window.ResizeObserver){
+  new ResizeObserver(resize).observe($('stage'));
+}
+window.addEventListener('resize',resize);
+resize();
+
+let lastT=performance.now();
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(0.05,(now-lastT)/1000); lastT=now;
+  // 聚焦动画
+  if(anim){
+    const t=clamp((now-anim.t0)/anim.dur,0,1);
+    const e=t<0.5? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    state.target[0]=anim.ft[0]+(anim.tt[0]-anim.ft[0])*e;
+    state.target[1]=anim.ft[1]+(anim.tt[1]-anim.ft[1])*e;
+    state.target[2]=anim.ft[2]+(anim.tt[2]-anim.ft[2])*e;
+    state.dist=anim.fd+(anim.td-anim.fd)*e;
+    if(t>=1) anim=null;
+  }
+  computeView();
+  const MVP=mul(PROJE,VIEW);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(U.uProj,false,PROJE);
+  gl.uniformMatrix4fv(U.uView,false,VIEW);
+  gl.uniform1f(U.uExpl,state.explode);
+  gl.uniform1f(U.uClipY, state.clipYon? state.clipY : -9999.0);
+  gl.uniform1f(U.uClipZ, state.clipZon? state.clipZ : -9999.0);
+  gl.uniform1f(U.uMask,state.mask);
+  gl.uniform1f(U.uFocus,state.focus);
+  gl.uniform1f(U.uScale, 0.26*canvas.height/(2*Math.tan(FOV/2)));
+  gl.drawArrays(gl.POINTS,0,N);
+}
+requestAnimationFrame(frame);
+
+/* ---------- 拾取（与着色器同一套过滤逻辑） ---------- */
+function pickAt(mx,my){
+  computeView();
+  const ex=state.explode;
+  const cy=state.clipYon?state.clipY:-9999, cz=state.clipZon?state.clipZ:-9999;
+  const mask=state.mask;
+  const P=PROJE, V=VIEW;
+  let best=-1, bd=1e9;
+  const thr=16*16;
+  for(let i=0;i<N;i++){
+    const m=MATf[i]|0;
+    if(!((mask>>m)&1)) continue;
+    const x=POS[i*3]+DIRf[i*3]*ex;
+    const y=POS[i*3+1]+DIRf[i*3+1]*ex;
+    const z=POS[i*3+2]+DIRf[i*3+2]*ex;
+    if(cy>-900 && y>cy) continue;
+    if(cz>-900 && z>cz) continue;
+    const vx=V[0]*x+V[4]*y+V[8]*z+V[12];
+    const vy=V[1]*x+V[5]*y+V[9]*z+V[13];
+    const vz=V[2]*x+V[6]*y+V[10]*z+V[14];
+    if(vz>-NEAR) continue;
+    const wc=-vz;
+    const cw=P[3]*vx+P[7]*vy+P[11]*vz+P[15]; // = -vz（透视）
+    const cx2=P[0]*vx+P[4]*vy+P[8]*vz+P[12];
+    const cyy=P[1]*vx+P[5]*vy+P[9]*vz+P[13];
+    const ndx=cx2/cw, ndy=cyy/cw;
+    const sx=(ndx*0.5+0.5)*cssW, sy=(1-(ndy*0.5+0.5))*cssH;
+    const dd=(sx-mx)*(sx-mx)+(sy-my)*(sy-my);
+    if(dd<bd && dd<thr){ bd=dd; best=i; }
+  }
+  return best;
+}
+
+/* ---------- 聚焦与信息 ---------- */
+function focusComp(k){
+  state.focus=k;
+  const b=COMP_BOUNDS[k];
+  if(b && b.count){
+    const aspect=cssW/Math.max(1,cssH);
+    anim={ t0:performance.now(), dur:520,
+      ft:state.target.slice(), tt:b.center.slice(),
+      fd:state.dist, td:clamp(fitDist(Math.max(b.radius,2.2),aspect),18,260) };
+  }
+  const info=$('info');
+  info.innerHTML='<h3>'+COMPS[k].n+'<span class="tag">构件 '+k+'</span></h3><p>'+COMPS[k].d+'</p>';
+  $('clearFocus').style.display='inline-block';
+  const chip=$('focusChip');
+  chip.style.display='block';
+  chip.textContent='已聚焦：'+COMPS[k].n+'（单击空白处取消）';
+}
+function clearFocus(){
+  state.focus=-1; anim=null;
+  $('info').innerHTML='<p class="ph">单击模型中的屋顶、斗拱、柱列、台基等构件，即可聚焦此处并显示简要介绍。</p>';
+  $('clearFocus').style.display='none';
+  $('focusChip').style.display='none';
+}
+
+/* ---------- 指针交互 ---------- */
+const ptrs=new Map();
+let drag=null, lastPinch=0, lastMid=null;
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('pointerdown',e=>{
+  canvas.setPointerCapture(e.pointerId);
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  anim=null;
+  if(ptrs.size===1){
+    drag={btn:e.button,shift:e.shiftKey,moved:0,lx:e.clientX,ly:e.clientY};
+  }
+  lastPinch=0; lastMid=null;
+});
+canvas.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId); if(!p) return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y;
+  p.x=e.clientX; p.y=e.clientY;
+  if(ptrs.size===1 && drag){
+    drag.moved+=Math.abs(dx)+Math.abs(dy);
+    if(drag.btn===2 || drag.btn===1 || drag.shift){
+      const k=state.dist*0.0011;
+      const rx=VIEW[0],ry=VIEW[4],rz=VIEW[8];
+      const ux=VIEW[1],uy=VIEW[5],uz=VIEW[9];
+      state.target[0]+=(-rx*dx+ux*dy)*k;
+      state.target[1]+=(-ry*dx+uy*dy)*k;
+      state.target[2]+=(-rz*dx+uz*dy)*k;
+    }else{
+      state.yaw+=dx*0.005;
+      state.pitch=clamp(state.pitch-dy*0.005,0.02,1.52);
+    }
+  }else if(ptrs.size===2){
+    const arr=[...ptrs.values()];
+    const nd=Math.hypot(arr[0].x-arr[1].x,arr[0].y-arr[1].y);
+    const mid=[(arr[0].x+arr[1].x)/2,(arr[0].y+arr[1].y)/2];
+    if(lastPinch>0 && nd>0){
+      state.dist=clamp(state.dist*lastPinch/nd,16,400);
+    }
+    if(lastMid){
+      const mdx=mid[0]-lastMid[0], mdy=mid[1]-lastMid[1];
+      const k=state.dist*0.0011;
+      const rx=VIEW[0],ry=VIEW[4],rz=VIEW[8];
+      const ux=VIEW[1],uy=VIEW[5],uz=VIEW[9];
+      state.target[0]+=(-rx*mdx+ux*mdy)*k;
+      state.target[1]+=(-ry*mdx+uy*mdy)*k;
+      state.target[2]+=(-rz*mdx+uz*mdy)*k;
+    }
+    lastPinch=nd; lastMid=mid;
+  }
+});
+function endPointer(e){
+  const wasSingle=ptrs.size===1;
+  if(wasSingle && drag && drag.moved<7 && drag.btn===0 && !drag.shift){
+    const rect=canvas.getBoundingClientRect();
+    const hit=pickAt(e.clientX-rect.left, e.clientY-rect.top);
+    if(hit>=0) focusComp(CMPf[hit]|0); else clearFocus();
+  }
+  ptrs.delete(e.pointerId);
+  if(ptrs.size<2){ lastPinch=0; lastMid=null; }
+  if(ptrs.size===0) drag=null;
+}
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',e=>{ ptrs.delete(e.pointerId); drag=null; lastPinch=0; lastMid=null; });
+canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  state.dist=clamp(state.dist*Math.exp(e.deltaY*0.0012),16,400);
+},{passive:false});
+
+/* ---------- 控件 ---------- */
+function syncExplode(){
+  state.explode=parseFloat($('explode').value)||0;
+  $('explodeV').textContent=Math.round(state.explode*100)+'%';
+}
+$('explode').addEventListener('input',syncExplode);
+function syncClipY(){
+  state.clipY=parseFloat($('clipY').value);
+  $('clipYV').textContent=state.clipY.toFixed(1)+' m';
+}
+$('clipY').addEventListener('input',syncClipY);
+function syncClipZ(){
+  state.clipZ=parseFloat($('clipZ').value);
+  $('clipZV').textContent=state.clipZ.toFixed(1)+' m';
+}
+$('clipZ').addEventListener('input',syncClipZ);
+$('clipYon').addEventListener('change',e=>{
+  state.clipYon=e.target.checked; $('clipY').disabled=!state.clipYon;
+});
+$('clipZon').addEventListener('change',e=>{
+  state.clipZon=e.target.checked; $('clipZ').disabled=!state.clipZon;
+});
+
+/* 图例 */
+function buildLegend(){
+  const box=$('legend');
+  box.innerHTML='';
+  MATS.forEach((m,i)=>{
+    const row=document.createElement('div');
+    row.className='lrow';
+    row.innerHTML='<span class="chip" style="background:'+m.c+'"></span>'+
+      '<span class="lname">'+m.n+'</span>'+
+      '<span class="lcount">'+MAT_COUNT[i].toLocaleString('zh-CN')+'</span>';
+    row.title='点击显示/隐藏该材质';
+    row.addEventListener('click',()=>toggleMat(i));
+    box.appendChild(row);
+  });
+}
+function refreshLegendUI(){
+  const rows=$('legend').children;
+  for(let i=0;i<rows.length;i++){
+    rows[i].classList.toggle('off', !((state.mask>>i)&1));
+  }
+}
+function toggleMat(i){
+  state.mask^= (1<<i);
+  refreshLegendUI();
+}
+$('clearFilter').addEventListener('click',()=>{ state.mask=31; refreshLegendUI(); });
+
+function resetAll(){
+  state.yaw=INIT.yaw; state.pitch=INIT.pitch;
+  state.target=INIT.target.slice();
+  const aspect=cssW/Math.max(1,cssH);
+  state.dist=fitDist(46,aspect);
+  state.explode=0; $('explode').value=0; $('explodeV').textContent='0%';
+  state.clipYon=false; $('clipYon').checked=false; $('clipY').disabled=true;
+  state.clipZon=false; $('clipZon').checked=false; $('clipZ').disabled=true;
+  $('clipY').value=20; $('clipYV').textContent='20.0 m';
+  $('clipZ').value=0;  $('clipZV').textContent='0.0 m';
+  state.mask=31; refreshLegendUI();
+  clearFocus();
+  anim=null;
+}
+$('resetAll').addEventListener('click',resetAll);
+$('clearFocus').addEventListener('click',clearFocus);
+
+/* 窄屏侧栏 */
+$('panelToggle').addEventListener('click',()=>{
+  $('sidebar').classList.toggle('open');
+});
+
+buildLegend();
+refreshLegendUI();
+syncExplode(); syncClipY(); syncClipZ();
+resetAll(); // 依据当前窗口宽高比设定初始视距
+
+/* ---------- 测试钩子（无界面影响） ---------- */
+window.__TC={
+  state, N, MAT_COUNT, COMPS, COMP_BOUNDS,
+  pickAt, compOf:i=>CMPf[i]|0, focusComp, clearFocus, toggleMat, resetAll, resize, fitDist,
+  setExplode(v){ $('explode').value=v; syncExplode(); },
+  setClipY(v){ $('clipY').value=v; syncClipY(); },
+  setClipZ(v){ $('clipZ').value=v; syncClipZ(); },
+  setClipYOn(on){ $('clipYon').checked=on; state.clipYon=on; $('clipY').disabled=!on; },
+  setClipZOn(on){ $('clipZon').checked=on; state.clipZon=on; $('clipZ').disabled=!on; },
+  project(x,y,z){
+    computeView();
+    const P=PROJE,V=VIEW,ex=state.explode;
+    // 找到该坐标最近点的索引（用于测试投影一致性）
+    let bi=-1,bd=1e18;
+    for(let i=0;i<N;i++){
+      const dx=POS[i*3]-x,dy=POS[i*3+1]-y,dz=POS[i*3+2]-z;
+      const d=dx*dx+dy*dy+dz*dz;
+      if(d<bd){bd=d;bi=i;}
+    }
+    if(bi<0) return null;
+    const px=POS[bi*3]+DIRf[bi*3]*ex, py=POS[bi*3+1]+DIRf[bi*3+1]*ex, pz=POS[bi*3+2]+DIRf[bi*3+2]*ex;
+    const vx=V[0]*px+V[4]*py+V[8]*pz+V[12];
+    const vy=V[1]*px+V[5]*py+V[9]*pz+V[13];
+    const vz=V[2]*px+V[6]*py+V[10]*pz+V[14];
+    const cw=-vz;
+    const cx2=P[0]*vx+P[4]*vy+P[8]*vz+P[12];
+    const cyy=P[1]*vx+P[5]*vy+P[9]*vz+P[13];
+    return [ (cx2/cw*0.5+0.5)*cssW, (1-(cyy/cw*0.5+0.5))*cssH, CMPf[bi]|0 ];
+  }
+};
+</script>
+</body>
+</html>

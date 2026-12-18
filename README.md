@@ -7,12 +7,12 @@
 <p align="center"><strong>Work on a project, generate images, video, and Blender 3D scenes on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg"><strong>Download for Mac · Apple Silicon</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg"><strong>Download for Mac · Apple Silicon</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 30 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 38 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
@@ -48,6 +48,18 @@ These images come from **two Workbench previews and ten Cycles renders** of the 
 Axiom calls Blender locally through `blender_3d`. Both local and cloud models can use the tool if they support tool calls. Visual checks require image input. If you select a cloud model, the provider may receive references and rendered previews.
 
 The panel detects Blender and uv and lets you update or remove MCP, pause, resume and disconnect. Each successful edit saves a checkpoint. Export to `.blend`, GLB, FBX, OBJ or STL. Script edits and checkpoint restores require desktop confirmation even with Full access. [Setup, permissions and licensing](docs/BLENDER_MCP.md)
+
+## Built with Axiom · Hall of Supreme Harmony
+
+**[Explore the hall in 3D](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [Download the offline HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/taihe.html) · [View source](assets/taihe/index.html)
+
+[![The Hall of Supreme Harmony in a browser with section and material controls](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
+
+We asked Axiom to reconstruct the main ceremonial hall of Beijing’s Forbidden City in one offline HTML file. The scene uses 209,816 points across 15 component groups and five materials. Drag to rotate and scroll to zoom. Hide the glazed tiles, pull the structure apart, then slide a section through the roof to reveal the columns below.
+
+This procedural illustration simplifies dimensions and ornamentation. The controls are in Chinese. Use a desktop browser with WebGL. No Axiom installation is required.
+
+**Build 38** opens project HTML files in a right-hand pane with one click. The agent can inspect that same page. In both Ask and Full Access, desktop browser tools can read pages, click and fill forms without individual prompts. Screenshots may reach your model provider. Keep sensitive pages out of this pane.
 
 ## Built with Axiom · Steel Vanguard
 
@@ -133,7 +145,7 @@ These are individual cache measurements. They do not predict generation speed or
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -145,10 +157,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-30-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-38-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.

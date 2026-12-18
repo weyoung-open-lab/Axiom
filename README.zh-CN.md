@@ -9,12 +9,12 @@
 <p align="center"><strong>在 Mac 上处理项目、创作图片、视频与 Blender 3D 场景，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 30 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 38 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
@@ -50,6 +50,18 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或云端模型都能参与建模，视觉检查需要能接收图片的模型。使用云端模型时，参考图和渲染预览可能发送给该服务商。
 
 面板支持检测 Blender 和 uv、更新与卸载 MCP、暂停、恢复和断开连接。每次成功编辑都会保存检查点。可导出 `.blend`、GLB、FBX、OBJ 和 STL。即使开启完全访问，脚本编辑和检查点回退也需要在本机确认。[查看安装、权限与许可说明](docs/BLENDER_MCP.md)
+
+## Axiom 实战案例 · 北京故宫太和殿
+
+**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/taihe.html) · [查看源码](assets/taihe/index.html)
+
+[![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
+
+我们让 Axiom 用一份离线 HTML 表现太和殿的建筑结构。它用 209,816 个点表示 15 组构件，分为 5 类材质。拖动旋转，滚轮缩放，试试隐藏琉璃瓦、拉开构件，再切换横剖和纵剖，观察屋面下的柱列。点击「一键复位」恢复全景。
+
+这是程序化示意重建，部分装饰与尺寸经过简化。使用支持 WebGL 的桌面浏览器即可体验，无需安装 Axiom。
+
+**Build 38** 支持单击项目中的 HTML 在右侧预览。Agent 可以直接检查同一页面。桌面端的询问和完全访问模式均允许浏览器工具读取页面、点击和填表，无需逐次确认。截图可能发送给所选模型服务，请避免打开敏感页面。
 
 ## Axiom 实战案例 · Steel Vanguard
 
@@ -147,10 +159,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-30/Axiom-Agent-30-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-38/Axiom-Agent-38-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-30-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-38-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。

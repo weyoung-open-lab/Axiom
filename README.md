@@ -14,6 +14,16 @@
 
 <p align="center">0.3.0 · Build 40 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
+## Built with Axiom · An interactive point cloud of the Hall of Supreme Harmony
+
+**[Explore the hall in 3D](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [Download the offline HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/taihe.html) · [View source](assets/taihe/index.html)
+
+[![The Hall of Supreme Harmony in a browser with section and material controls](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
+
+We asked Axiom to reconstruct the main ceremonial hall of Beijing’s Forbidden City in one offline HTML file. The scene uses 209,816 points across 15 component groups and five materials. Drag to rotate and scroll to zoom. Hide the glazed tiles, pull the structure apart, then slide a section through the roof to reveal the columns below.
+
+This procedural illustration simplifies dimensions and ornamentation. The controls are in Chinese. Use a desktop browser with WebGL. No Axiom installation is required.
+
 **We’d love your feedback on Build 40.** Drop a GGUF language model or a complete MLX model folder into the download directory shown in Model Center, then reopen the model picker below the chat box. Axiom scans the folder without downloading another copy. Running a model still requires its inference backend.
 
 Try switching models or opening the Hall of Supreme Harmony demo below. If a model is missing, a switch fails or a preview looks wrong, [tell us on GitHub Issues](https://github.com/weyoung-open-lab/Axiom/issues/new). Include your Mac chip, memory, macOS version, model format and steps to reproduce. Redact keys and private paths.
@@ -53,16 +63,6 @@ These images come from **two Workbench previews and ten Cycles renders** of the 
 Axiom calls Blender locally through `blender_3d`. Both local and cloud models can use the tool if they support tool calls. Visual checks require image input. If you select a cloud model, the provider may receive references and rendered previews.
 
 The panel detects Blender and uv and lets you update or remove MCP, pause, resume and disconnect. Each successful edit saves a checkpoint. Export to `.blend`, GLB, FBX, OBJ or STL. Script edits and checkpoint restores require desktop confirmation even with Full access. [Setup, permissions and licensing](docs/BLENDER_MCP.md)
-
-## Built with Axiom · Hall of Supreme Harmony
-
-**[Explore the hall in 3D](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [Download the offline HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/taihe.html) · [View source](assets/taihe/index.html)
-
-[![The Hall of Supreme Harmony in a browser with section and material controls](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
-
-We asked Axiom to reconstruct the main ceremonial hall of Beijing’s Forbidden City in one offline HTML file. The scene uses 209,816 points across 15 component groups and five materials. Drag to rotate and scroll to zoom. Hide the glazed tiles, pull the structure apart, then slide a section through the roof to reveal the columns below.
-
-This procedural illustration simplifies dimensions and ornamentation. The controls are in Chinese. Use a desktop browser with WebGL. No Axiom installation is required.
 
 **Build 40** lets you add several project folders at once. Click the model name in chat to adjust reasoning effort and local context length. Click the name again in the panel to switch models. Red indicates estimated memory pressure. GGUF applies the limit on the next load. MLX uses it as a conversation budget.
 

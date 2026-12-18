@@ -29,6 +29,28 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 
 [Blender 3D](#blender-3d-mcp) · [项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
+## Blender 3D (MCP)
+
+### 从参考图到可编辑的建筑模型
+
+在这次 Axiom 对话中，用户上传了一张建筑参考图，请 Qwen4 35B A3B 用 Blender 建模。最终导出的 `.blend` 场景包含 **524 个对象**。点击图片可查看 1400 × 1050 原图。
+
+[![建筑最终渲染，左侧为多层阳台，中央是木色竖向格栅，右侧为悬挑玻璃体块](assets/blender/final.png)](assets/blender/final.png)
+
+| 01 · 楼板与立柱 | 02 · 立面与窗框 | 03 · 材质与灯光 |
+|:---:|:---:|:---:|
+| ![结构预览](assets/blender/structure.png) | ![立面预览](assets/blender/facade.png) | ![材质试渲染](assets/blender/materials.png) |
+
+这组图来自同一场景的 **2 次 Workbench 预览和 10 次 Cycles 渲染**。前两张灰模展示了立面从开放框架到封闭窗墙的变化。对比第三张和最终图，可以看到天空、入口照明和广场铺装的调整。整个过程使用 Blender 5.3.1。
+
+**自己试试**　打开侧边栏的 **Blender 3D**，按需安装 MCP 并运行连接测试。把参考图附在对话里，试试这条提示词。
+
+> 按参考图搭建一栋现代建筑。先用灰模检查楼层比例和悬挑结构，再添加玻璃、木饰面和入口灯光。渲染一张街角视图，检查曝光和铺装比例，调整后再渲染，最后导出可编辑的 .blend 文件。
+
+Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或云端模型都能参与建模，视觉检查需要能接收图片的模型。使用云端模型时，参考图和渲染预览可能发送给该服务商。
+
+面板支持检测 Blender 和 uv、更新与卸载 MCP、暂停、恢复和断开连接。每次成功编辑都会保存检查点。可导出 `.blend`、GLB、FBX、OBJ 和 STL。即使开启完全访问，脚本编辑和检查点回退也需要在本机确认。[查看安装、权限与许可说明](docs/BLENDER_MCP.md)
+
 ## Axiom 实战案例 · Steel Vanguard
 
 **[直接试玩](https://weyoung-open-lab.github.io/Axiom/fps/)** · [观看自动演示](https://weyoung-open-lab.github.io/Axiom/fps/?demo=1)
@@ -61,16 +83,6 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 [浏览 10 张图片和 10 段视频](assets/studio/README.zh-CN.md) · [下载原始作品与生成参数](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
 
 样例在 Apple Silicon Mac 上以 Juggernaut XL v9 和 Wan 2.1 1.3B 生成。视频为 8 fps 无声输出，2× 视频采用 Lanczos 放大。长视频生成可能需要数十分钟。安装包包含基础运行环境，首次创作请在「模型中心」安装对应引擎、模型和配套权重。可选的 MLX-LM 和 MFLUX 安装需要 uv。
-
-## Blender 3D (MCP)
-
-Axiom Build 30 将本地 Blender MCP（`blender_3d`）原生接入智能体工具系统，支持本地模型与云端模型直接调用，无需依赖第三方 Agent。
-
-- **按需安装，不增加默认包体**：在侧边栏打开 **Blender 3D** 面板即可自动检测本机 Blender 与 `uv`，支持一键安装、更新、卸载、连接测试、暂停/恢复与断开。
-- **自主 3D 创作闭环**：在正常聊天框中直接提出 Blender 或 3D 建模/渲染需求，即可自动完成规划、`bpy` 建模、检查点保存、Workbench 预览、Cycles 渲染、视觉自检与修复（使用视觉模型时），以及 `.blend`、`.glb`、`.fbx`、`.obj`、`.stl` 导出。
-- **本地安全与权限隔离**：仅限本地子进程通信、裁剪上游外部联网/付费工具并关闭遥测，启用 Python AST 策略检查与 macOS `sandbox-exec`；`edit` 与 `restore` 即使在完全访问模式下也强制本地确认。
-
-详见 [Blender MCP 架构与许可说明](docs/BLENDER_MCP.md)。
 
 ## 单台 Mac 运行本地模型
 

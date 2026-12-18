@@ -27,6 +27,28 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 
 [Blender 3D](#blender-3d-mcp) · [Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
+## Blender 3D (MCP)
+
+### From a reference image to an editable building
+
+In this Axiom session, a user attached an architectural reference and asked Qwen4 35B A3B to model it in Blender. The exported `.blend` scene contains **524 objects**. Click the final render to open it at 1400 × 1050.
+
+[![Final street view with stacked balconies, vertical timber fins and a cantilevered glass volume](assets/blender/final.png)](assets/blender/final.png)
+
+| 01 · Slabs and columns | 02 · Facade and windows | 03 · Materials and lighting |
+|:---:|:---:|:---:|
+| ![Structural preview](assets/blender/structure.png) | ![Facade preview](assets/blender/facade.png) | ![Material study](assets/blender/materials.png) |
+
+These images come from **two Workbench previews and ten Cycles renders** of the same scene in Blender 5.3.1. The first two previews show the open frame filling in with windows. Compare the material study with the final image to see how the sky, entrance lighting and plaza paving changed.
+
+**Try it yourself.** Open **Blender 3D** in the sidebar, install MCP on demand and test the connection. Attach a reference image to a chat and try this prompt.
+
+> Model the modern building in the reference. Check floor heights and overhangs in a solid preview before adding glass, timber cladding and entrance lights. Render a street corner view, check the exposure and paving scale, make corrections, then render again and export an editable .blend file.
+
+Axiom calls Blender locally through `blender_3d`. Both local and cloud models can use the tool if they support tool calls. Visual checks require image input. If you select a cloud model, the provider may receive references and rendered previews.
+
+The panel detects Blender and uv and lets you update or remove MCP, pause, resume and disconnect. Each successful edit saves a checkpoint. Export to `.blend`, GLB, FBX, OBJ or STL. Script edits and checkpoint restores require desktop confirmation even with Full access. [Setup, permissions and licensing](docs/BLENDER_MCP.md)
+
 ## Built with Axiom · Steel Vanguard
 
 **[Play in your browser](https://weyoung-open-lab.github.io/Axiom/fps/)** · [Watch the automated demo](https://weyoung-open-lab.github.io/Axiom/fps/?demo=1)
@@ -59,16 +81,6 @@ The screenshots show the Chinese interface. In the sidebar, open Model Center (�
 [Explore 10 images and 10 videos](assets/studio/README.md) · [Download the originals and generation settings](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-27/Axiom-Studio-Examples-0.3.0-EN-ZH.zip)
 
 We generated these examples on Apple Silicon using Juggernaut XL v9 and Wan 2.1 1.3B. Video exports are silent at 8 fps. The 2× option uses Lanczos upscaling. Longer clips can take tens of minutes to render. The optional MLX-LM and MFLUX installers require `uv`.
-
-## Blender 3D (MCP)
-
-Axiom Build 30 integrates local Blender MCP (`blender_3d`) directly into the native agent tool system for both local and cloud models, with no third-party agent required.
-
-- **On-demand setup without installer bloat**: Open the **Blender 3D** panel in Axiom to detect local Blender and `uv`, install/update/uninstall the `mcp-for-blender` runtime on demand, test connectivity, and pause/resume/disconnect.
-- **Autonomous 3D workflow**: Mention Blender or 3D modeling/rendering in a normal chat to plan, build with `bpy`, save checkpoints, preview in Workbench, render in Cycles, inspect rendered pixels (when using a vision-capable model), roll back or repair issues, and export `.blend`, `.glb`, `.fbx`, `.obj`, or `.stl`.
-- **Local-only safety**: Runs strictly locally with no unauthenticated network socket, strips upstream external/paid tools and telemetry, applies Python AST checks plus macOS `sandbox-exec`, and requires local desktop confirmation for `edit` and `restore` actions even in Full access mode.
-
-See [Blender MCP architecture and license notes](docs/BLENDER_MCP.md).
 
 ## Local models on one Mac
 

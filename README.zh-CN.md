@@ -9,14 +9,14 @@
 <p align="center"><strong>在 Mac 上处理项目、创作图片、视频与 Blender 3D 场景，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/Axiom-Agent-39-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 39 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 40 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
-**欢迎大家测试 Build 39，分享你的使用体验。** 把已有的 GGUF 语言模型或完整的 MLX 模型目录放进模型中心的下载目录，再打开聊天框下方的模型列表。Axiom 会重新扫描，无需重复下载。识别到模型后，还需要相应的推理后端才能运行。
+**欢迎大家测试 Build 40，分享你的使用体验。** 把已有的 GGUF 语言模型或完整的 MLX 模型目录放进模型中心的下载目录，再打开聊天框下方的模型列表。Axiom 会重新扫描，无需重复下载。识别到模型后，还需要相应的推理后端才能运行。
 
 试试切换模型，或打开下方的太和殿案例。如果模型没有出现、切换失败或预览异常，请到 [GitHub Issues](https://github.com/weyoung-open-lab/Axiom/issues/new) 反馈。请附上芯片、内存、macOS 版本、模型格式和复现步骤，并遮挡密钥和私人路径。
 
@@ -58,7 +58,7 @@ Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或�
 
 ## Axiom 实战案例 · 北京故宫太和殿
 
-**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/taihe.html) · [查看源码](assets/taihe/index.html)
+**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/taihe.html) · [查看源码](assets/taihe/index.html)
 
 [![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
 
@@ -66,7 +66,9 @@ Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或�
 
 这是程序化示意重建，部分装饰与尺寸经过简化。使用支持 WebGL 的桌面浏览器即可体验，无需安装 Axiom。
 
-**Build 39** 支持单击项目中的 HTML 在右侧预览。Agent 可以直接检查同一页面。桌面端的询问和完全访问模式均允许浏览器工具读取页面、点击和填表，无需逐次确认。截图可能发送给所选模型服务，请避免打开敏感页面。
+**Build 40** 支持一次添加多个项目文件夹。点击聊天框里的模型名，拖动滑块调整思考程度和本机模型的上下文长度。再点面板中的模型名即可切换模型。预计内存超出预算时会标红。GGUF 在下次加载时应用上限，MLX 仅调整会话预算。
+
+**浏览器** 支持单击项目中的 HTML 在右侧预览。Agent 可以直接检查同一页面。桌面端的询问和完全访问模式均允许浏览器工具读取页面、点击和填表，无需逐次确认。截图可能发送给所选模型服务，请避免打开敏感页面。
 
 ## Axiom 实战案例 · Steel Vanguard
 
@@ -164,10 +166,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/Axiom-Agent-39-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-39/Axiom-Agent-39-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-39-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-40-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。

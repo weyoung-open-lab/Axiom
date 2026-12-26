@@ -6,30 +6,15 @@
 
 <h1 align="center">Axiom Agent</h1>
 
-<p align="center"><strong>在 Mac 上处理项目、创作图片、视频与 Blender 3D 场景，用微信跟进任务。</strong></p>
+<p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg"><strong>下载 macOS 安装包 · Apple Silicon</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/tag/v0.4.0-beta.1"><strong>下载 v0.4.0-beta.1 测试版（macOS · Linux · Windows）</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">稳定版（0.3.0）</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.3.0 · Build 40 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
-
-## Axiom 实战案例 · 故宫太和殿三维点云
-
-**[在线旋转太和殿](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [下载单文件 HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/taihe.html) · [查看源码](assets/taihe/index.html)
-
-[![浏览器中的太和殿点云，左侧可调节剖切和材质](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
-
-我们让 Axiom 用一份离线 HTML 表现太和殿的建筑结构。它用 209,816 个点表示 15 组构件，分为 5 类材质。拖动旋转，滚轮缩放，试试隐藏琉璃瓦、拉开构件，再切换横剖和纵剖，观察屋面下的柱列。点击「一键复位」恢复全景。
-
-这是程序化示意重建，部分装饰与尺寸经过简化。使用支持 WebGL 的桌面浏览器即可体验，无需安装 Axiom。
-
-**欢迎大家测试 Build 40，分享你的使用体验。** 把已有的 GGUF 语言模型或完整的 MLX 模型目录放进模型中心的下载目录，再打开聊天框下方的模型列表。Axiom 会重新扫描，无需重复下载。识别到模型后，还需要相应的推理后端才能运行。
-
-试试切换模型，或打开下方的太和殿案例。如果模型没有出现、切换失败或预览异常，请到 [GitHub Issues](https://github.com/weyoung-open-lab/Axiom/issues/new) 反馈。请附上芯片、内存、macOS 版本、模型格式和复现步骤，并遮挡密钥和私人路径。
-
+<p align="center">0.4.0-beta.1 测试版 &nbsp; · &nbsp; macOS arm64 · Linux x86_64 · Windows x86_64 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
@@ -42,33 +27,24 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 > [!IMPORTANT]
 > **安装包内置智能体运行环境，模型由你选择。** 无需另装 Node.js、npm 或 Homebrew。首次使用需要登录模型提供商、填写自己的 API 密钥，或连接兼容的自建模型服务。使用云端模型可能产生费用。
 
-[Blender 3D](#blender-3d-mcp) · [项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
+[项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
 
-## Blender 3D (MCP)
+## 0.4.0-beta.1 新功能与界面升级
 
-### 从参考图到可编辑的建筑模型
+| 模块 | 亮点体验 |
+| --- | --- |
+| **Echo 随身伴侣** | 程序化动画小精灵（多款头像、眨眼/张望/点头/打盹状态机）、表情回应、引用回复、Dot 风格横排圆角文件附件胶囊、语音通话浮层、浅/深色自适应「回到最下面」悬浮圆钮，彻底清理 `[REPLY]` 与多余 Markdown 残余。 |
+| **内置画中画浏览器（PiP）** | Echo 或 Agent 打开网页时自动弹出固定缩放 `WKWebView` 角落小窗（`340×206`）：支持 `↙` 切换角落、`⤢` 展开右侧分屏、`×` 关闭，以及蓝色 **`Agent 正在控制`** 边框与 `接管 / 终止` 控制条。 |
+| **Axiom Pilot 桌面领航** | 浮动命令胶囊 + 全程 25ms 后台双击 `Esc` 急停看门狗 + 透明穿透层点击目标光圈提示（左键天蓝 `#38bdf8` / 右键琥珀 `#f59e0b`），任务结束后自动清理无残影。 |
+| **概览与活动** | 纯本地 52 周 Token 活跃热力图（每天 / 每周 / 累计总量）、单日峰值、最长连续天数、缓存命中率与工具/技能次数，**已同步统计主对话与 Echo**。 |
+| **记忆中心** | 全局与项目多层记忆（`GlobalMemory/user.json`），内置敏感词/注入拦截、单条锁定与历史回滚，新增一键 **「提炼对话记忆」**（后台关闭思考模式总结主对话 + Echo 聊天，支持截断 JSON 容错解析）。 |
+| **自主迭代闭环** | 规划 → 编程 → 运行 → 检查 → 修复 → 验收：写/改文件前自动拍摄快照（`task_plan`: `snapshot` / `list_snapshots` / `rollback`），阶段状态机阻止未验证提前结束并在失败后自动进入修复重试。 |
+| **本地模型单实例复用与自动压缩** | Echo / Pilot / 记忆提炼自动识别模型中心下载权重（`local-index.json`）并复用主对话常驻 `llama-server` 端口（不再双开占用双份显存）；72% 阈值主动压缩 + `safe_cut` 根治 `active turn exceeds AXIOM_CORE_HISTORY_BYTES`。 |
 
-在这次 Axiom 对话中，用户上传了一张建筑参考图，请 Qwen4 35B A3B 用 Blender 建模。最终导出的 `.blend` 场景包含 **524 个对象**。点击图片可查看 1400 × 1050 原图。
-
-[![建筑最终渲染，左侧为多层阳台，中央是木色竖向格栅，右侧为悬挑玻璃体块](assets/blender/final.png)](assets/blender/final.png)
-
-| 01 · 楼板与立柱 | 02 · 立面与窗框 | 03 · 材质与灯光 |
-|:---:|:---:|:---:|
-| ![结构预览](assets/blender/structure.png) | ![立面预览](assets/blender/facade.png) | ![材质试渲染](assets/blender/materials.png) |
-
-这组图来自同一场景的 **2 次 Workbench 预览和 10 次 Cycles 渲染**。前两张灰模展示了立面从开放框架到封闭窗墙的变化。对比第三张和最终图，可以看到天空、入口照明和广场铺装的调整。整个过程使用 Blender 5.3.1。
-
-**自己试试**　打开侧边栏的 **Blender 3D**，按需安装 MCP 并运行连接测试。把参考图附在对话里，试试这条提示词。
-
-> 按参考图搭建一栋现代建筑。先用灰模检查楼层比例和悬挑结构，再添加玻璃、木饰面和入口灯光。渲染一张街角视图，检查曝光和铺装比例，调整后再渲染，最后导出可编辑的 .blend 文件。
-
-Axiom 通过 `blender_3d` 调用本机 Blender。支持工具调用的本地或云端模型都能参与建模，视觉检查需要能接收图片的模型。使用云端模型时，参考图和渲染预览可能发送给该服务商。
-
-面板支持检测 Blender 和 uv、更新与卸载 MCP、暂停、恢复和断开连接。每次成功编辑都会保存检查点。可导出 `.blend`、GLB、FBX、OBJ 和 STL。即使开启完全访问，脚本编辑和检查点回退也需要在本机确认。[查看安装、权限与许可说明](docs/BLENDER_MCP.md)
-
-**Build 40** 支持一次添加多个项目文件夹。点击聊天框里的模型名，拖动滑块调整思考程度和本机模型的上下文长度。再点面板中的模型名即可切换模型。预计内存超出预算时会标红。GGUF 在下次加载时应用上限，MLX 仅调整会话预算。
-
-**浏览器** 支持单击项目中的 HTML 在右侧预览。Agent 可以直接检查同一页面。桌面端的询问和完全访问模式均允许浏览器工具读取页面、点击和填表，无需逐次确认。截图可能发送给所选模型服务，请避免打开敏感页面。
+**测试版下载（`v0.4.0-beta.1`）：**
+- **macOS (`arm64`)**：`Axiom-0.4.0-alpha-macOS-arm64.zip`（64 MB，完整桌面端，签名校验通过）+ `.sha256`
+- **Linux (`x86_64`)**：`Axiom-Core-0.4.0-alpha-Linux-x86_64.tar.gz`（3.3 MB，Ubuntu 24.04 x86_64 `axiom-core` 内核）+ `.sha256`
+- **Windows (`x86_64`)**：`Axiom-Core-0.4.0-alpha-Windows-x86_64.zip`（3.5 MB，PE32+ x86-64 `axiom-core.exe` 内核）+ `.sha256`
 
 ## Axiom 实战案例 · Steel Vanguard
 
@@ -166,10 +142,10 @@ KV 快照让兼容的语言模型复用已经计算过的对话前缀。本地 G
 <details>
 <summary><strong>安装包校验与 macOS 首次打开提示</strong></summary>
 
-本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
+本版使用本地临时签名，未经 Apple Developer ID 签名或公证。请从本仓库的 Releases 下载。将 [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg) 和 [校验文件](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) 放在同一目录，在该目录执行以下命令。
 
 ```sh
-shasum -a 256 -c Axiom-Agent-40-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
 ```
 
 应看到文件名后跟 `OK`。如果校验失败，请重新下载。若 macOS 阻止启动，核对来源并确认信任后，可在「系统设置 → 隐私与安全性」查看「仍要打开」。受管理的 Mac 可能需要管理员许可。
@@ -319,4 +295,4 @@ shasum -a 256 -c Axiom-Agent-40-macOS-arm64.dmg.sha256
 ## 上游与许可
 
 
-此仓库用于分发应用和使用说明。Axiom 基于 [Pi GPUI](https://github.com/bytesbay/pi-gpui) 修改，内置的 Axiom Agent 基于 [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0 定制。微信接入复用了腾讯 @tencent-weixin/openclaw-weixin 2.4.10 的部分模块。可选的本地 3D 创作能力以独立子进程方式按需调用 `mcp-for-blender`（`GPL-3.0-or-later`，不内嵌于安装包，由 `uv` 按需安装）与本机 Blender（`GPL-3.0-or-later`）。应用内含 Node.js 24.18.0。原作者版权及第三方许可见应用包 Contents/Resources、runtime、studio 和 plugins 目录。
+此仓库用于分发应用和使用说明。Axiom 基于 [Pi GPUI](https://github.com/bytesbay/pi-gpui) 修改，内置的 Axiom Agent 基于 [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0 定制。微信接入复用了腾讯 @tencent-weixin/openclaw-weixin 2.4.10 的部分模块。应用内含 Node.js 24.18.0。原作者版权及第三方许可见应用包 Contents/Resources、runtime 和 plugins 目录。

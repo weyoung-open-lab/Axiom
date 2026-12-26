@@ -7,12 +7,12 @@
 <p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/tag/v0.4.0-beta.1"><strong>Download v0.4.0-beta.1 (macOS · Linux · Windows)</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Stable release (0.3.0)</a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>Download for Mac · 140 MB</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.4.0-beta.1 (Pre-release) &nbsp; · &nbsp; macOS arm64 · Linux x86_64 · Windows x86_64 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
@@ -26,23 +26,6 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
 [Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
-
-## What's New in 0.4.0-beta.1 · Interactive UI & Core Upgrades
-
-| Feature | Highlights |
-| --- | --- |
-| **Echo Companion** | Procedural animated wisp companion (multiple avatars, blinking/peeking/nodding/drowsy state machine), emoji reactions, quote-reply bubbles, Dot-style horizontal file attachment pills, voice call overlay, and light/dark adaptive scroll-to-bottom button. |
-| **Built-in PiP Browser** | Floating `WKWebView` corner mini-window (`340×206`) with auto-zoom whenever Echo or the Agent opens a URL — corner toggle (`↙`), expand to right split pane (`⤢`), close (`×`), and live **`Agent Controlling`** border with takeover/stop controls. |
-| **Axiom Pilot** | macOS desktop guidance & assisted control with floating command pill, full-run 25 ms double-`Esc` panic watchdog, and click-through target reticle pulses (`#38bdf8` left-click / `#f59e0b` right-click) with automatic cleanup. |
-| **Overview & Activity** | Local-only 52-week Token Activity heatmap (daily / weekly / cumulative), peak daily tokens, streaks, cache hit rate, and tool/skill counts — now aggregating **both main chats and Echo**. |
-| **Memory Center** | Layered global & project memory (`GlobalMemory/user.json`) with secret/injection filtering, lock & rollback history, and one-click **LLM dialogue memory extraction** (`reasoning_effort = "off"` + truncated-JSON recovery). |
-| **Autonomous Iteration Loop** | `Plan → Code → Run → Verify → Fix → Accept`: automatic pre-edit file snapshots (`task_plan`: `snapshot` / `list_snapshots` / `rollback`), phase-aware verification gate preventing premature stop, and guided fix retries. |
-| **Single-Instance Local Models & Auto-Compaction** | Echo, Pilot, and memory tasks automatically discover Model Center weights (`local-index.json`) and reuse the running `llama-server` instance (no duplicate GPU wired memory). Mid-task auto-compaction at 72% + `safe_cut` fix permanently resolves `active turn exceeds AXIOM_CORE_HISTORY_BYTES`. |
-
-**Pre-release downloads (`v0.4.0-beta.1`):**
-- **macOS (`arm64`)**: `Axiom-0.4.0-alpha-macOS-arm64.zip` (64 MB, full desktop app, signed & verified) + `.sha256`
-- **Linux (`x86_64`)**: `Axiom-Core-0.4.0-alpha-Linux-x86_64.tar.gz` (3.3 MB, Ubuntu 24.04 x86_64 `axiom-core` kernel) + `.sha256`
-- **Windows (`x86_64`)**: `Axiom-Core-0.4.0-alpha-Windows-x86_64.zip` (3.5 MB, PE32+ x86-64 `axiom-core.exe` kernel) + `.sha256`
 
 ## Built with Axiom · Steel Vanguard
 

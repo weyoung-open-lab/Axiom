@@ -9,12 +9,12 @@
 <p align="center"><strong>在 Mac 上处理项目、创作图片和视频，用微信跟进任务。</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/tag/v0.4.0-beta.1"><strong>下载 v0.4.0-beta.1 测试版（macOS · Linux · Windows）</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">稳定版（0.3.0）</a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg"><strong>下载 macOS 安装包 · 140 MB</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">版本与校验文件</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">反馈问题</a>
 </p>
 
-<p align="center">0.4.0-beta.1 测试版 &nbsp; · &nbsp; macOS arm64 · Linux x86_64 · Windows x86_64 &nbsp; · &nbsp; We Young Open Lab</p>
+<p align="center">0.3.0 · Build 29 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 及以上 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[本地模型评测 · 2,670 条逐题数据和复算脚本](benchmarks/2026-12-17/)**
 
@@ -28,23 +28,6 @@ Axiom 是一款围绕项目文件夹工作的桌面智能体。你可以让它�
 > **安装包内置智能体运行环境，模型由你选择。** 无需另装 Node.js、npm 或 Homebrew。首次使用需要登录模型提供商、填写自己的 API 密钥，或连接兼容的自建模型服务。使用云端模型可能产生费用。
 
 [项目记忆](#项目记忆) · [文件读取](#文件读取) · [本地模型实测](#本地模型实测) · [快速开始](#快速开始) · [本地模型](#单台-mac-运行本地模型) · [任务示例](#任务示例) · [微信遥控](#微信遥控) · [持续模式](#持续模式) · [权限与数据](#权限与数据) · [常见问题](#常见问题)
-
-## 0.4.0-beta.1 新功能与界面升级
-
-| 模块 | 亮点体验 |
-| --- | --- |
-| **Echo 随身伴侣** | 程序化动画小精灵（多款头像、眨眼/张望/点头/打盹状态机）、表情回应、引用回复、Dot 风格横排圆角文件附件胶囊、语音通话浮层、浅/深色自适应「回到最下面」悬浮圆钮，彻底清理 `[REPLY]` 与多余 Markdown 残余。 |
-| **内置画中画浏览器（PiP）** | Echo 或 Agent 打开网页时自动弹出固定缩放 `WKWebView` 角落小窗（`340×206`）：支持 `↙` 切换角落、`⤢` 展开右侧分屏、`×` 关闭，以及蓝色 **`Agent 正在控制`** 边框与 `接管 / 终止` 控制条。 |
-| **Axiom Pilot 桌面领航** | 浮动命令胶囊 + 全程 25ms 后台双击 `Esc` 急停看门狗 + 透明穿透层点击目标光圈提示（左键天蓝 `#38bdf8` / 右键琥珀 `#f59e0b`），任务结束后自动清理无残影。 |
-| **概览与活动** | 纯本地 52 周 Token 活跃热力图（每天 / 每周 / 累计总量）、单日峰值、最长连续天数、缓存命中率与工具/技能次数，**已同步统计主对话与 Echo**。 |
-| **记忆中心** | 全局与项目多层记忆（`GlobalMemory/user.json`），内置敏感词/注入拦截、单条锁定与历史回滚，新增一键 **「提炼对话记忆」**（后台关闭思考模式总结主对话 + Echo 聊天，支持截断 JSON 容错解析）。 |
-| **自主迭代闭环** | 规划 → 编程 → 运行 → 检查 → 修复 → 验收：写/改文件前自动拍摄快照（`task_plan`: `snapshot` / `list_snapshots` / `rollback`），阶段状态机阻止未验证提前结束并在失败后自动进入修复重试。 |
-| **本地模型单实例复用与自动压缩** | Echo / Pilot / 记忆提炼自动识别模型中心下载权重（`local-index.json`）并复用主对话常驻 `llama-server` 端口（不再双开占用双份显存）；72% 阈值主动压缩 + `safe_cut` 根治 `active turn exceeds AXIOM_CORE_HISTORY_BYTES`。 |
-
-**测试版下载（`v0.4.0-beta.1`）：**
-- **macOS (`arm64`)**：`Axiom-0.4.0-alpha-macOS-arm64.zip`（64 MB，完整桌面端，签名校验通过）+ `.sha256`
-- **Linux (`x86_64`)**：`Axiom-Core-0.4.0-alpha-Linux-x86_64.tar.gz`（3.3 MB，Ubuntu 24.04 x86_64 `axiom-core` 内核）+ `.sha256`
-- **Windows (`x86_64`)**：`Axiom-Core-0.4.0-alpha-Windows-x86_64.zip`（3.5 MB，PE32+ x86-64 `axiom-core.exe` 内核）+ `.sha256`
 
 ## Axiom 实战案例 · Steel Vanguard
 

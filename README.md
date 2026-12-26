@@ -4,30 +4,15 @@
 
 <h1 align="center">Axiom Agent</h1>
 
-<p align="center"><strong>Work on a project, generate images, video, and Blender 3D scenes on your Mac, and follow up from WeChat.</strong></p>
+<p align="center"><strong>Work on a project, generate images and video on your Mac, and follow up from WeChat.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg"><strong>Download for Mac · Apple Silicon</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Release notes and checksum</a>
+  <a href="https://github.com/weyoung-open-lab/Axiom/releases/tag/v0.4.0-beta.1"><strong>Download v0.4.0-beta.1 (macOS · Linux · Windows)</strong></a>
+  &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/releases/latest">Stable release (0.3.0)</a>
   &nbsp; · &nbsp; <a href="https://github.com/weyoung-open-lab/Axiom/issues">Report an issue</a>
 </p>
 
-<p align="center">0.3.0 · Build 40 &nbsp; · &nbsp; Apple Silicon &nbsp; · &nbsp; macOS 13.5 or later &nbsp; · &nbsp; We Young Open Lab</p>
-
-## Built with Axiom · An interactive point cloud of the Hall of Supreme Harmony
-
-**[Explore the hall in 3D](https://weyoung-open-lab.github.io/Axiom/taihe/)** · [Download the offline HTML](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/taihe.html) · [View source](assets/taihe/index.html)
-
-[![The Hall of Supreme Harmony in a browser with section and material controls](assets/taihe/preview.png)](https://weyoung-open-lab.github.io/Axiom/taihe/)
-
-We asked Axiom to reconstruct the main ceremonial hall of Beijing’s Forbidden City in one offline HTML file. The scene uses 209,816 points across 15 component groups and five materials. Drag to rotate and scroll to zoom. Hide the glazed tiles, pull the structure apart, then slide a section through the roof to reveal the columns below.
-
-This procedural illustration simplifies dimensions and ornamentation. The controls are in Chinese. Use a desktop browser with WebGL. No Axiom installation is required.
-
-**We’d love your feedback on Build 40.** Drop a GGUF language model or a complete MLX model folder into the download directory shown in Model Center, then reopen the model picker below the chat box. Axiom scans the folder without downloading another copy. Running a model still requires its inference backend.
-
-Try switching models or opening the Hall of Supreme Harmony demo below. If a model is missing, a switch fails or a preview looks wrong, [tell us on GitHub Issues](https://github.com/weyoung-open-lab/Axiom/issues/new). Include your Mac chip, memory, macOS version, model format and steps to reproduce. Redact keys and private paths.
-
+<p align="center">0.4.0-beta.1 (Pre-release) &nbsp; · &nbsp; macOS arm64 · Linux x86_64 · Windows x86_64 &nbsp; · &nbsp; We Young Open Lab</p>
 
 **[Local evaluation · 2,670 item outcomes and verification script](benchmarks/2026-12-17/)**
 
@@ -40,33 +25,24 @@ Axiom works in a project folder you choose. Ask it to track down a failing test,
 > [!IMPORTANT]
 > Axiom includes the agent runtime. You supply the model. Sign in to a provider, enter your own API key, or connect a compatible self-hosted service. Cloud providers may charge for usage. You can start chatting without installing Node.js, npm, or Homebrew.
 
-[Blender 3D](#blender-3d-mcp) · [Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
+[Project memory](#project-memory) · [File access](#file-access) · [Local model benchmarks](#local-model-benchmarks) · [Quick start](#quick-start) · [Studio](#studio) · [Local models](#local-models-on-one-mac) · [Example tasks](#example-tasks) · [WeChat](#wechat) · [Persistent mode](#persistent-mode) · [Permissions and data](#permissions-and-data) · [FAQ](#faq)
 
-## Blender 3D (MCP)
+## What's New in 0.4.0-beta.1 · Interactive UI & Core Upgrades
 
-### From a reference image to an editable building
+| Feature | Highlights |
+| --- | --- |
+| **Echo Companion** | Procedural animated wisp companion (multiple avatars, blinking/peeking/nodding/drowsy state machine), emoji reactions, quote-reply bubbles, Dot-style horizontal file attachment pills, voice call overlay, and light/dark adaptive scroll-to-bottom button. |
+| **Built-in PiP Browser** | Floating `WKWebView` corner mini-window (`340×206`) with auto-zoom whenever Echo or the Agent opens a URL — corner toggle (`↙`), expand to right split pane (`⤢`), close (`×`), and live **`Agent Controlling`** border with takeover/stop controls. |
+| **Axiom Pilot** | macOS desktop guidance & assisted control with floating command pill, full-run 25 ms double-`Esc` panic watchdog, and click-through target reticle pulses (`#38bdf8` left-click / `#f59e0b` right-click) with automatic cleanup. |
+| **Overview & Activity** | Local-only 52-week Token Activity heatmap (daily / weekly / cumulative), peak daily tokens, streaks, cache hit rate, and tool/skill counts — now aggregating **both main chats and Echo**. |
+| **Memory Center** | Layered global & project memory (`GlobalMemory/user.json`) with secret/injection filtering, lock & rollback history, and one-click **LLM dialogue memory extraction** (`reasoning_effort = "off"` + truncated-JSON recovery). |
+| **Autonomous Iteration Loop** | `Plan → Code → Run → Verify → Fix → Accept`: automatic pre-edit file snapshots (`task_plan`: `snapshot` / `list_snapshots` / `rollback`), phase-aware verification gate preventing premature stop, and guided fix retries. |
+| **Single-Instance Local Models & Auto-Compaction** | Echo, Pilot, and memory tasks automatically discover Model Center weights (`local-index.json`) and reuse the running `llama-server` instance (no duplicate GPU wired memory). Mid-task auto-compaction at 72% + `safe_cut` fix permanently resolves `active turn exceeds AXIOM_CORE_HISTORY_BYTES`. |
 
-In this Axiom session, a user attached an architectural reference and asked Qwen4 35B A3B to model it in Blender. The exported `.blend` scene contains **524 objects**. Click the final render to open it at 1400 × 1050.
-
-[![Final street view with stacked balconies, vertical timber fins and a cantilevered glass volume](assets/blender/final.png)](assets/blender/final.png)
-
-| 01 · Slabs and columns | 02 · Facade and windows | 03 · Materials and lighting |
-|:---:|:---:|:---:|
-| ![Structural preview](assets/blender/structure.png) | ![Facade preview](assets/blender/facade.png) | ![Material study](assets/blender/materials.png) |
-
-These images come from **two Workbench previews and ten Cycles renders** of the same scene in Blender 5.3.1. The first two previews show the open frame filling in with windows. Compare the material study with the final image to see how the sky, entrance lighting and plaza paving changed.
-
-**Try it yourself.** Open **Blender 3D** in the sidebar, install MCP on demand and test the connection. Attach a reference image to a chat and try this prompt.
-
-> Model the modern building in the reference. Check floor heights and overhangs in a solid preview before adding glass, timber cladding and entrance lights. Render a street corner view, check the exposure and paving scale, make corrections, then render again and export an editable .blend file.
-
-Axiom calls Blender locally through `blender_3d`. Both local and cloud models can use the tool if they support tool calls. Visual checks require image input. If you select a cloud model, the provider may receive references and rendered previews.
-
-The panel detects Blender and uv and lets you update or remove MCP, pause, resume and disconnect. Each successful edit saves a checkpoint. Export to `.blend`, GLB, FBX, OBJ or STL. Script edits and checkpoint restores require desktop confirmation even with Full access. [Setup, permissions and licensing](docs/BLENDER_MCP.md)
-
-**Build 40** lets you add several project folders at once. Click the model name in chat to adjust reasoning effort and local context length. Click the name again in the panel to switch models. Red indicates estimated memory pressure. GGUF applies the limit on the next load. MLX uses it as a conversation budget.
-
-**Browser** opens project HTML files in a right-hand pane with one click. The agent can inspect that same page. In both Ask and Full Access, desktop browser tools can read pages, click and fill forms without individual prompts. Screenshots may reach your model provider. Keep sensitive pages out of this pane.
+**Pre-release downloads (`v0.4.0-beta.1`):**
+- **macOS (`arm64`)**: `Axiom-0.4.0-alpha-macOS-arm64.zip` (64 MB, full desktop app, signed & verified) + `.sha256`
+- **Linux (`x86_64`)**: `Axiom-Core-0.4.0-alpha-Linux-x86_64.tar.gz` (3.3 MB, Ubuntu 24.04 x86_64 `axiom-core` kernel) + `.sha256`
+- **Windows (`x86_64`)**: `Axiom-Core-0.4.0-alpha-Windows-x86_64.zip` (3.5 MB, PE32+ x86-64 `axiom-core.exe` kernel) + `.sha256`
 
 ## Built with Axiom · Steel Vanguard
 
@@ -152,7 +128,7 @@ These are individual cache measurements. They do not predict generation speed or
 ## Quick start
 
 1. Open **Apple menu → About This Mac** and check that you have an Apple M-series chip and macOS 13.5 or later.
-2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
+2. Open the [DMG](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg), drag Axiom to Applications, eject the disk image, then launch Axiom from Applications.
 3. Sign in under model providers in Settings or type `/login` in a chat. Existing Pi users can reuse their configuration in `~/.pi/agent/`. You can also [connect a self-hosted model](#self-hosted-models).
 4. Add a folder containing a test file named `notes.txt`. Start a chat, choose a model, and set the permission control under the prompt to **Read only**.
 5. Try this request.
@@ -164,10 +140,10 @@ Check the quotes against the file. To try a write approval, switch to **Ask for 
 <details>
 <summary><strong>Verify the download and open Axiom for the first time</strong></summary>
 
-This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-40/Axiom-Agent-40-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
+This build uses an ad hoc signature. It has no Apple Developer ID signature or Apple notarization. Download the disk image and its [SHA-256 file](https://github.com/weyoung-open-lab/Axiom/releases/download/v0.3.0-29/Axiom-Agent-29-macOS-arm64.dmg.sha256) from this repository. In the folder containing both files, run
 
 ```sh
-shasum -a 256 -c Axiom-Agent-40-macOS-arm64.dmg.sha256
+shasum -a 256 -c Axiom-Agent-29-macOS-arm64.dmg.sha256
 ```
 
 Look for the filename followed by `OK`. If verification fails, discard the download and try again. If macOS blocks the app, verify the source and decide whether you trust it before using **System Settings → Privacy & Security → Open Anyway**. Managed Macs may require administrator approval.
@@ -318,4 +294,4 @@ Send `查看进度` and check the Mac for a pending approval. If there is no rep
 
 ## Credits and licenses
 
-We Young Open Lab distributes the app and its documentation here. Axiom builds on [Pi GPUI](https://github.com/bytesbay/pi-gpui). Axiom Agent adapts [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0. The WeChat integration uses components from Tencent’s `@tencent-weixin/openclaw-weixin` 2.4.10. Optional local 3D creation invokes `mcp-for-blender` (`GPL-3.0-or-later`, installed on demand via `uv`, not bundled in the installer) and a local Blender (`GPL-3.0-or-later`) installation as separate subprocesses. The app includes Node.js 24.18.0. See `Contents/Resources` and its `runtime`, `studio`, and `plugins` directories inside the app bundle for copyright notices and third-party licenses.
+We Young Open Lab distributes the app and its documentation here. Axiom builds on [Pi GPUI](https://github.com/bytesbay/pi-gpui). Axiom Agent adapts [Pi Coding Agent](https://github.com/earendil-works/pi) 1.10.0. The WeChat integration uses components from Tencent’s `@tencent-weixin/openclaw-weixin` 2.4.10. The app includes Node.js 24.18.0. See `Contents/Resources` and its `runtime` and `plugins` directories inside the app bundle for copyright notices and third-party licenses.
